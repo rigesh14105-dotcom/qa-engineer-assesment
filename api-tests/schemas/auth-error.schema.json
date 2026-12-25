@@ -1,0 +1,9 @@
+{
+  "$id": "auth-error.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Auth failure",
+  "type": "object",
+  "required": ["reason"],
+  "additionalProperties": false,
+  "properties": { "reason": { "const": "Bad credentials" } }
+}

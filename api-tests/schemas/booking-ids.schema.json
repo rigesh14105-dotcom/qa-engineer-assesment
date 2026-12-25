@@ -1,0 +1,12 @@
+{
+  "$id": "booking-ids.schema.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "List of booking IDs",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["bookingid"],
+    "additionalProperties": false,
+    "properties": { "bookingid": { "type": "integer", "minimum": 1 } }
+  }
+}

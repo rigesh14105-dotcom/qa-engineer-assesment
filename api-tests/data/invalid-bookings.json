@@ -1,0 +1,14 @@
+[
+  { "title": "missing firstname", "bug": "BUG-API-03", "remove": "firstname" },
+  { "title": "missing lastname", "bug": "BUG-API-03", "remove": "lastname" },
+  { "title": "missing totalprice", "bug": "BUG-API-03", "remove": "totalprice" },
+  { "title": "missing bookingdates", "bug": "BUG-API-03", "remove": "bookingdates" },
+  { "title": "firstname is a number", "bug": "BUG-API-03", "override": { "firstname": 123 } },
+  { "title": "firstname is empty", "bug": "BUG-API-06", "override": { "firstname": "" } },
+  { "title": "totalprice is text", "bug": "BUG-API-06", "override": { "totalprice": "abc" } },
+  { "title": "totalprice is negative", "bug": "BUG-API-06", "override": { "totalprice": -50 } },
+  { "title": "depositpaid is the text \"false\"", "bug": "BUG-API-06", "override": { "depositpaid": "false" } },
+  { "title": "dates are not dates", "bug": "BUG-API-02", "override": { "bookingdates": { "checkin": "not-a-date", "checkout": "2027-13-45" } } },
+  { "title": "checkin is 30 February", "bug": "BUG-API-02", "override": { "bookingdates": { "checkin": "2027-02-30", "checkout": "2027-03-05" } } },
+  { "title": "checkout is before checkin", "bug": "BUG-API-02", "override": { "bookingdates": { "checkin": "2027-03-05", "checkout": "2027-03-01" } } }
+]
