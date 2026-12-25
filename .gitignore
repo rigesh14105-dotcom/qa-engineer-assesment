@@ -1,0 +1,7 @@
+node_modules/
+reports/
+test-results/
+.env
+*.apk
+mobile-tests/output/
+.DS_Store

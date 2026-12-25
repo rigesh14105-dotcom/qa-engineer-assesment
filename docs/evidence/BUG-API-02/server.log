@@ -1,0 +1,3 @@
+POST /booking 200 0.419 ms - 204
+GET /booking/129 200 0.511 ms - 176
+DELETE /booking/129 201 0.280 ms - 7

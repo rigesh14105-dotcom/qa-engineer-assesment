@@ -1,0 +1,36 @@
+{
+  "name": "qa-engineer-assessment",
+  "version": "1.0.0",
+  "private": true,
+  "description": "QA assessment: API, web, mobile and performance tests for a booking product",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "setup": "npm ci && npx playwright install --with-deps chromium firefox webkit",
+    "test:api": "playwright test --config api-tests/playwright.config.ts",
+    "test:api:local": "playwright test --config api-tests/playwright.local.config.ts",
+    "test:web": "playwright test --config web-tests/playwright.config.ts",
+    "test:web:chromium": "playwright test --config web-tests/playwright.config.ts --project=chromium",
+    "test:mobile": "bash mobile-tests/scripts/run.sh",
+    "test:perf": "node -e \"require('fs').mkdirSync('reports',{recursive:true})\" && k6 run perf/smoke.js",
+    "evidence:api": "playwright test --config api-tests/evidence.config.ts",
+    "evidence:web": "playwright test --config web-tests/evidence.config.ts",
+    "report:api": "playwright show-report reports/api-html",
+    "report:web": "playwright show-report reports/web-html",
+    "typecheck": "tsc --noEmit",
+    "app:start": "docker compose -f perf/docker-compose.yml up -d --wait",
+    "app:stop": "docker compose -f perf/docker-compose.yml down"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0",
+    "@types/node": "^24.0.0",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "typescript": "^5.9.0"
+  },
+  "overrides": {
+    "playwright-core": "1.63.0"
+  }
+}

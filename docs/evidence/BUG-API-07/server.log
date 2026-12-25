@@ -1,0 +1,5 @@
+POST /auth 200 0.427 ms - 27
+POST /booking 200 0.456 ms - 204
+PATCH /booking/130 200 0.395 ms - 176
+GET /booking/130 200 0.420 ms - 176
+DELETE /booking/130 201 0.247 ms - 7

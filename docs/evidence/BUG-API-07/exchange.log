@@ -1,0 +1,25 @@
+# BUG-API-07 | http://localhost:3001 | 2026-12-25T12:09:43.509Z
+
+## Log in
+> POST /auth
+> {"username":"admin","password":"password123"}
+< HTTP 200 OK
+< {"token":"67379de9d2109c4"}
+
+## Create a booking
+> POST /booking
+> {"firstname":"Asha","lastname":"QA100fa57f02","totalprice":150,"depositpaid":true,"bookingdates":{"checkin":"2027-03-10","checkout":"2027-03-15"},"additionalneeds":"Breakfast"}
+< HTTP 200 OK
+< {"bookingid":130,"booking":{"firstname":"Asha","lastname":"QA100fa57f02","totalprice":150,"depositpaid":true,"bookingdates":{"checkin":"2027-03-10","checkout":"2027-03-15"},"additionalneeds":"Breakfast"}}
+
+## Change only the checkin date
+> PATCH /booking/130
+> Cookie: token=67379de9d2109c4
+> {"bookingdates":{"checkin":"2027-03-12"}}
+< HTTP 200 OK
+< {"firstname":"Asha","lastname":"QA100fa57f02","totalprice":150,"depositpaid":true,"bookingdates":{"checkin":"2027-03-12","checkout":"0NaN-aN-aN"},"additionalneeds":"Breakfast"}
+
+## Read it back: the checkout date is lost
+> GET /booking/130
+< HTTP 200 OK
+< {"firstname":"Asha","lastname":"QA100fa57f02","totalprice":150,"depositpaid":true,"bookingdates":{"checkin":"2027-03-12","checkout":"0NaN-aN-aN"},"additionalneeds":"Breakfast"}

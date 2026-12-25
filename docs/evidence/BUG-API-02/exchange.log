@@ -1,0 +1,12 @@
+# BUG-API-02 | http://localhost:3001 | 2026-12-25T12:09:43.382Z
+
+## Create a booking with invalid dates
+> POST /booking
+> {"firstname":"Asha","lastname":"QA8bbf2497fd","totalprice":150,"depositpaid":true,"bookingdates":{"checkin":"not-a-date","checkout":"2027-13-45"},"additionalneeds":"Breakfast"}
+< HTTP 200 OK
+< {"bookingid":129,"booking":{"firstname":"Asha","lastname":"QA8bbf2497fd","totalprice":150,"depositpaid":true,"bookingdates":{"checkin":"0NaN-aN-aN","checkout":"0NaN-aN-aN"},"additionalneeds":"Breakfast"}}
+
+## Read it back
+> GET /booking/129
+< HTTP 200 OK
+< {"firstname":"Asha","lastname":"QA8bbf2497fd","totalprice":150,"depositpaid":true,"bookingdates":{"checkin":"0NaN-aN-aN","checkout":"0NaN-aN-aN"},"additionalneeds":"Breakfast"}
