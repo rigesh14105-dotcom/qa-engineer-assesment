@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  api-tests:
+    name: API (${{ matrix.target }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # The local copy decides whether the build passes: it is stable, it does not reset, and security probes are allowed.
+    # The public site is shared and can be asleep or down, so its result is reported but does not block.
+    continue-on-error: ${{ matrix.target == 'public' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [local, public]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - name: Start Restful-Booker
+        if: matrix.target == 'local'
+        run: docker compose -f perf/docker-compose.yml up -d --wait
+      - name: Run API tests
+        run: npm run ${{ matrix.target == 'local' && 'test:api:local' || 'test:api' }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: api-report-${{ matrix.target }}
+          path: |
+            reports/
+            test-results/
+
+  web-tests:
+    name: Web (${{ matrix.project }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 2 # be gentle with the public site
+      matrix:
+        project: [chromium, firefox, webkit, mobile-chrome]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install the browser
+        run: npx playwright install --with-deps ${{ matrix.project == 'mobile-chrome' && 'chromium' || matrix.project }}
+      - name: Run web tests
+        run: npm run test:web -- --project=${{ matrix.project }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: web-report-${{ matrix.project }}
+          path: |
+            reports/
+            test-results/
+
+  performance:
+    name: Performance smoke (local only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Start Restful-Booker
+        run: docker compose -f perf/docker-compose.yml up -d --wait
+      - uses: grafana/setup-k6-action@v1
+      - name: Run k6
+        run: mkdir -p reports && k6 run perf/smoke.js
+      - name: Show the result on the run page
+        if: always()
+        run: cat reports/k6-summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: k6-report
+          path: reports/

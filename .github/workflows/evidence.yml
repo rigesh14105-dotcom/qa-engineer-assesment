@@ -1,0 +1,27 @@
+name: Capture bug evidence
+
+# Run by hand from the Actions tab. Records a HAR, the console and a screenshot for each web bug on the live site.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run evidence:web
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: bug-evidence
+          path: docs/evidence/BUG-WEB-*

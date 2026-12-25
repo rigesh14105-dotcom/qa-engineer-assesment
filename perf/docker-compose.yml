@@ -1,0 +1,11 @@
+# Restful-Booker, built from source at a fixed commit so that results can be compared between runs.
+services:
+  restful-booker:
+    build: https://github.com/mwinteringham/restful-booker.git#619d03162c050baae7d22fdcf983a22f9da6faed
+    ports:
+      - "3001:3001"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3001/ping').then(r => process.exit(r.status === 201 ? 0 : 1), () => process.exit(1))"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
