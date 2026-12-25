@@ -1,0 +1,37 @@
+appId: com.saucelabs.mydemoapp.android
+name: Browse, sort and open a product
+tags:
+  - regression
+---
+- runFlow: ../common/launch.yaml
+
+- runFlow:
+    file: ../common/sort-and-check-first.yaml
+    env:
+      OPTION: priceAscCL
+      FIRST_TITLE: "Sauce Labs Onesie"
+      FIRST_PRICE: "$ 7.99"
+# Six jackets share the highest price, so only the start of the first title is predictable.
+- runFlow:
+    file: ../common/sort-and-check-first.yaml
+    env:
+      OPTION: priceDesCL
+      FIRST_TITLE: "Sauce Labs Fleece Jacket"
+      FIRST_PRICE: "$ 49.99"
+- runFlow:
+    file: ../common/sort-and-check-first.yaml
+    env:
+      OPTION: nameDesCL
+      FIRST_TITLE: "Test.allTheThings() T-Shirt (yellow)"
+      FIRST_PRICE: "$ 15.99"
+- runFlow:
+    file: ../common/sort-and-check-first.yaml
+    env:
+      OPTION: nameAscCL
+      FIRST_TITLE: "Sauce Labs Backpack"
+      FIRST_PRICE: "$ 29.99"
+
+- runFlow: ../common/open-first-product.yaml
+- assertVisible:
+    id: "priceTV"
+    text: "\\$ 29.99"

@@ -1,0 +1,12 @@
+# Needs: FIELD (id), VALUE. Scrolls first, because the forms are longer than the screen.
+appId: com.saucelabs.mydemoapp.android
+---
+- scrollUntilVisible:
+    element:
+      id: ${FIELD}
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: ${FIELD}
+- inputText: ${VALUE}
+- hideKeyboard

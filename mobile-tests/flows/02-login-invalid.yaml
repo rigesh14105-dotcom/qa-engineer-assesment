@@ -1,0 +1,34 @@
+appId: com.saucelabs.mydemoapp.android
+name: Log in with invalid credentials
+tags:
+  - regression
+---
+- runFlow: ../common/launch.yaml
+- runFlow: ../common/open-login.yaml
+
+# 1. Both fields empty
+- tapOn:
+    id: "loginBtn"
+- assertVisible: "Username is required"
+
+# 2. Username without a password
+- tapOn:
+    id: "nameET"
+- inputText: "bod@example.com"
+- hideKeyboard
+- tapOn:
+    id: "loginBtn"
+- assertVisible: "Enter Password"
+
+# 3. Locked-out user. Tapping the listed username fills in both fields.
+- scrollUntilVisible:
+    element:
+      id: "username2TV"
+    direction: DOWN
+- tapOn:
+    id: "username2TV"
+- tapOn:
+    id: "loginBtn"
+- assertVisible: "Sorry this user has been locked out."
+- assertNotVisible:
+    id: "productRV"

@@ -1,0 +1,12 @@
+# Correct behaviour: the second product opens. Actual: the app closes. Fails until the bug is fixed.
+appId: com.saucelabs.mydemoapp.android
+name: BUG-MOB-01 The second product in the list opens
+tags:
+  - known-bug
+---
+- runFlow: ../common/launch.yaml
+- tapOn:
+    id: "productIV"
+    index: 1
+- assertVisible:
+    id: "cartBt"

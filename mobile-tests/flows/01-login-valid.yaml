@@ -1,0 +1,21 @@
+appId: com.saucelabs.mydemoapp.android
+name: Log in with valid credentials
+tags:
+  - regression
+---
+- runFlow: ../common/launch.yaml
+- runFlow: ../common/open-login.yaml
+- runFlow:
+    file: ../common/enter-credentials.yaml
+    env:
+      USERNAME: bod@example.com # spelled "bod" in the app
+      PASSWORD: "10203040"
+- assertVisible:
+    id: "productRV"
+# The menu now offers "Log Out" in place of "Log In".
+- tapOn:
+    id: "menuIV"
+- scrollUntilVisible:
+    element: "Logout Menu Item"
+    direction: DOWN
+- assertNotVisible: "Login Menu Item"

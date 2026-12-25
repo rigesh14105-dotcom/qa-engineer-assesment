@@ -1,0 +1,9 @@
+# Starts the app with no saved data, so that every flow is independent.
+appId: com.saucelabs.mydemoapp.android
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "productRV"
+    timeout: 30000

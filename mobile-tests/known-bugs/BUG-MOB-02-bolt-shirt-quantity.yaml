@@ -1,0 +1,27 @@
+# Correct behaviour: adding one shirt puts 1 in the cart. Actual: 10. Fails until the bug is fixed.
+appId: com.saucelabs.mydemoapp.android
+name: BUG-MOB-02 Adding one Bolt T-Shirt adds one item
+tags:
+  - known-bug
+---
+- runFlow: ../common/launch.yaml
+- tapOn:
+    id: "sortIV"
+- tapOn:
+    id: "priceAscCL" # puts the shirt third in the list
+- waitForAnimationToEnd
+- tapOn:
+    id: "productIV"
+    index: 2
+- assertVisible:
+    id: "productTV"
+    text: "Sauce Labs Bolt T-Shirt"
+- scrollUntilVisible:
+    element:
+      id: "cartBt"
+    direction: DOWN
+- tapOn:
+    id: "cartBt"
+- assertVisible:
+    id: "cartTV"
+    text: "1"

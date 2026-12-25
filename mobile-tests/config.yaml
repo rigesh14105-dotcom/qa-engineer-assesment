@@ -1,0 +1,11 @@
+# Maestro workspace. "maestro test mobile-tests" runs only the regression flows.
+# Flows in known-bugs/ are run by name, because they are expected to fail until the app is fixed.
+flows:
+  - "flows/*"
+executionOrder:
+  continueOnFailure: true
+  flowsOrder:
+    - "Log in with valid credentials"
+    - "Log in with invalid credentials"
+    - "Browse, sort and open a product"
+    - "Buy a product"

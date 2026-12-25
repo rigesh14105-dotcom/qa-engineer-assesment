@@ -1,0 +1,17 @@
+# Needs: OPTION (id of the sort option), FIRST_TITLE (start of the first title), FIRST_PRICE.
+appId: com.saucelabs.mydemoapp.android
+---
+- tapOn:
+    id: "sortIV"
+- assertVisible: "Sort by:"
+- tapOn:
+    id: ${OPTION}
+- waitForAnimationToEnd
+- copyTextFrom:
+    id: "priceTV"
+    index: 0
+- assertTrue: ${maestro.copiedText == FIRST_PRICE}
+- copyTextFrom:
+    id: "titleTV"
+    index: 0
+- assertTrue: ${maestro.copiedText.indexOf(FIRST_TITLE) == 0}
