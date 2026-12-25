@@ -1,12 +1,18 @@
-# Correct behaviour: the second product opens. Actual: the app closes. Fails until the bug is fixed.
+# PASSES while the bug exists: the app closes when the second product is opened.
+# If the product opens normally, the last step fails, and the "after" screenshot shows the product page.
 appId: com.saucelabs.mydemoapp.android
-name: BUG-MOB-01 The second product in the list opens
+name: BUG-MOB-01 The app closes when the second product is opened
 tags:
   - known-bug
 ---
 - runFlow: ../common/launch.yaml
+- takeScreenshot: BUG-MOB-01-before
 - tapOn:
     id: "productIV"
     index: 1
-- assertVisible:
-    id: "cartBt"
+- waitForAnimationToEnd
+- takeScreenshot: BUG-MOB-01-after
+- extendedWaitUntil:
+    notVisible:
+      id: "com.saucelabs.mydemoapp.android:id/.*" # nothing from the app is left on the screen
+    timeout: 20000

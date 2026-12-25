@@ -2,12 +2,12 @@
 
 Tests and test documents for a booking product, covering API, web, mobile and performance.
 
-> **TO DO before submitting:** replace `OWNER/REPO` in the two badges, add the link to a CI run, and finish the TO DO items in `docs/04` and `docs/06`.
+> **TO DO before submitting:** finish the TO DO items in `docs/04` and `docs/06`, then delete this line.
 
-[![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
-[![Mobile](https://github.com/OWNER/REPO/actions/workflows/mobile.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/mobile.yml)
+[![CI](https://github.com/rigesh14105-dotcom/qa-engineer-assesment/actions/workflows/ci.yml/badge.svg)](https://github.com/rigesh14105-dotcom/qa-engineer-assesment/actions/workflows/ci.yml)
+[![Mobile](https://github.com/rigesh14105-dotcom/qa-engineer-assesment/actions/workflows/mobile.yml/badge.svg)](https://github.com/rigesh14105-dotcom/qa-engineer-assesment/actions/workflows/mobile.yml)
 
-**Start here:** [Summary](docs/00-summary.md) · **CI run and sample report:** _link_
+**Start here:** [Summary](docs/00-summary.md) · [Green CI run with sample reports](https://github.com/rigesh14105-dotcom/qa-engineer-assesment/actions/runs/51797373329) (sign in to GitHub to download them)
 
 | Task | Where |
 | --- | --- |
@@ -68,6 +68,8 @@ Tests for reported bugs check the **correct** behaviour and are marked `knownBug
 STRICT=1 npm run test:api          # macOS, Linux, Git Bash
 $env:STRICT=1; npm run test:api    # Windows PowerShell
 ```
+
+The mobile flows for known bugs work the other way round: they pass while the bug exists ([why](mobile-tests/README.md#design-notes)).
 
 ### Decisions worth knowing
 

@@ -1,6 +1,6 @@
-# Correct behaviour: adding one shirt puts 1 in the cart. Actual: 10. Fails until the bug is fixed.
+# PASSES while the bug exists: adding one shirt puts 10 in the cart.
 appId: com.saucelabs.mydemoapp.android
-name: BUG-MOB-02 Adding one Bolt T-Shirt adds one item
+name: BUG-MOB-02 Adding one Bolt T-Shirt puts 10 in the cart
 tags:
   - known-bug
 ---
@@ -20,8 +20,14 @@ tags:
     element:
       id: "cartBt"
     direction: DOWN
+- assertVisible:
+    id: "noTV"
+    text: "1" # the quantity chosen on the page is one
 - tapOn:
     id: "cartBt"
 - assertVisible:
     id: "cartTV"
-    text: "1"
+- takeScreenshot: BUG-MOB-02-after-adding-one
+- assertVisible:
+    id: "cartTV"
+    text: "10"

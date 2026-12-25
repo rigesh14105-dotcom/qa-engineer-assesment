@@ -51,10 +51,12 @@ jobs:
           path: mobile-tests/output/
 
   known-bugs:
-    name: Reproduce the reported mobile bugs
+    name: Prove the reported mobile bugs
     runs-on: ubuntu-latest
     timeout-minutes: 45
-    continue-on-error: true # these flows fail until the app is fixed. The log and recording are the evidence.
+    # Each flow passes while its bug exists. A failure means that a bug is fixed or was never real, so it needs a
+    # look, but it does not say that the app got worse. That is why it does not block.
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v6

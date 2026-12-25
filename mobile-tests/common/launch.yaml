@@ -1,9 +1,15 @@
 # Starts the app with no saved data, so that every flow is independent.
+# In the first CI run, 1 of 7 starts never reached the product list. Starting the app is not
+# what these flows test, so the start (and only the start) gets one more try. Assertions are never retried.
 appId: com.saucelabs.mydemoapp.android
 ---
-- launchApp:
-    clearState: true
-- extendedWaitUntil:
-    visible:
-      id: "productRV"
-    timeout: 30000
+- retry:
+    maxRetries: 1
+    commands:
+      - launchApp:
+          clearState: true
+      - extendedWaitUntil:
+          visible:
+            id: "productRV"
+          timeout: 30000
+- waitForAnimationToEnd

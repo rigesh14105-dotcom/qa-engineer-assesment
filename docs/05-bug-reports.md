@@ -374,7 +374,7 @@ An automated scan (axe-core, WCAG 2.1 A and AA) of the same version running loca
 
 # Mobile: not confirmed yet
 
-**These have not been seen on a device.** I found them by reading the source of My Demo App 2.3.0, and they are listed so that they can be checked first in [session 3](04-exploratory-notes.md#session-3-mobile-demo-app). `bash mobile-tests/scripts/run.sh known-bugs` tries to reproduce the first three and saves the `adb logcat` output.
+**These have not been seen on a device.** I found them by reading the source of My Demo App 2.3.0, and they are listed so that they can be checked first in [session 3](04-exploratory-notes.md#session-3-mobile-demo-app). `bash mobile-tests/scripts/run.sh known-bugs` tries to prove the first three, and saves screenshots and the `adb logcat` output.
 
 | ID | Expected problem | Steps to try | Severity if confirmed |
 | --- | --- | --- | --- |
