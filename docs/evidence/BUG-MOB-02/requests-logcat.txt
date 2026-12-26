@@ -1,0 +1,5 @@
+# adb logcat during BUG-MOB-02: requests that the app sends. One tap on Add to cart, one add-item request. Mobile run 51989448504, job "Prove the reported mobile bugs", 26 December 2026, times in UTC.
+12-26 18:28:16.788 V/Network ( 6457): Sending GET request to https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js
+12-26 18:28:19.689 V/Network ( 6457): Sending POST request to https://my-demo-app.net/api/analytics/collect/
+12-26 18:28:27.746 V/Network ( 6457): Sending GET request to https://my-demo-app.net/api/item-load?id=1
+12-26 18:28:31.010 V/Network ( 6457): Sending GET request to https://my-demo-app.net/api/add-item?id=1

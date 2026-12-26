@@ -3,6 +3,7 @@
 **Where each bug was confirmed**
 - **Live:** seen on the public practice site, with a screenshot.
 - **Local:** seen on the real application code running on my own machine. The automated suites check the same thing on the public sites.
+- **Emulator:** seen in the demo app on an Android emulator, with a screenshot.
 - **Not confirmed:** predicted from the source code, and not yet proven by a screenshot or a log. Listed separately at the end.
 
 | ID | Problem | Severity | Priority | Confirmed |
@@ -11,27 +12,34 @@
 | [BUG-WEB-06](#bug-web-06) | Guest messages can be read without logging in | S1 | P1 | Live |
 | [BUG-API-01](#bug-api-01) | The word "constructor" works as an admin token | S1 | P1 | Local |
 | [BUG-API-07](#bug-api-07) | Changing one date destroys the other | S1 | P1 | Local |
+| [BUG-MOB-01](#bug-mob-01) | App crashes when the second product is opened | S1 | P1 | Emulator |
+| [BUG-MOB-03](#bug-mob-03) | Demo app accepts any password | S1 | P1 | Emulator |
 | [BUG-WEB-01](#bug-web-01) | Page crashes when the dates are already booked | S2 | P1 | Live |
-| [BUG-WEB-10](#bug-web-10) | Logout fails and the login stays valid | S2 | P1 | Local |
+| [BUG-WEB-10](#bug-web-10) | Logout fails and the login stays valid | S2 | P1 | Live |
+| [BUG-MOB-02](#bug-mob-02) | Adding one T-shirt puts 10 in the cart | S2 | P1 | Emulator |
+| [BUG-MOB-06](#bug-mob-06) | An order is confirmed in airplane mode | S2 | P1 | Emulator |
 | [BUG-API-08](#bug-api-08) | A client can overwrite the booking ID, and the booking is lost | S1 | P2 | Local |
-| [BUG-WEB-09](#bug-web-09) | In Nepal, early-morning searches use the wrong day | S2 | P2 | Local |
-| [BUG-WEB-04](#bug-web-04) | New rooms never appear on the home page | S2 | P2 | Local |
+| [BUG-WEB-09](#bug-web-09) | In Nepal, early-morning searches use the wrong day | S2 | P2 | Live |
+| [BUG-WEB-04](#bug-web-04) | New rooms never appear on the home page | S2 | P2 | Live |
 | [BUG-WEB-05](#bug-web-05) | Admin menu does not open on a phone | S2 | P2 | Live |
 | [BUG-API-02](#bug-api-02) | Impossible dates are saved as "0NaN-aN-aN" | S2 | P2 | Local |
 | [BUG-API-05](#bug-api-05) | Date filters return the wrong bookings | S2 | P2 | Local |
 | [BUG-API-06](#bug-api-06) | Wrong values are accepted and changed silently | S2 | P2 | Local |
+| [BUG-MOB-09](#bug-mob-09) | Cart is lost when Android closes the app in the background | S2 | P2 | Emulator |
 | [BUG-WEB-08](#bug-web-08) | Error messages do not name the field, and inputs have no labels | S3 | P2 | Live |
 | [BUG-WEB-02](#bug-web-02) | Reversed dates show a negative price | S3 | P2 | Live |
 | [BUG-API-03](#bug-api-03) | Bad input returns 500 instead of 400 | S3 | P3 | Live and local |
 | [BUG-API-04](#bug-api-04) | Wrong credentials return 200 instead of 401 | S3 | P3 | Local |
 | [BUG-WEB-07](#bug-web-07) | A room that does not exist loads for ever | S3 | P3 | Live |
+| [BUG-MOB-07](#bug-mob-07) | Refusing location or camera leaves a misleading screen | S3 | P3 | Emulator |
 
 Severity and priority are defined in the [test plan](02-test-plan.md#6-severity-and-priority).
 
 **Environments**
-- **Web, live:** automationintesting.online, restful-booker-platform v2.2, Chromium on desktop at 1280x900 (phone width 500x900 for BUG-WEB-05), 25 December 2026.
-- **Web, local:** the same v2.2 front end, Chromium, desktop.
+- **Web, live:** automationintesting.online, restful-booker-platform v2.2, Chromium on desktop at 1280x900 (phone width 500x900 for BUG-WEB-05), 25 December 2026. The network traces and console logs were recorded there on the same day with Chromium 153 ([run](https://github.com/rigesh14105-dotcom/qa-engineer-assesment/actions/runs/51814294564)).
+- **Web, local:** the same v2.2 front end, Chromium, desktop. Used for the accessibility scan in BUG-WEB-08.
 - **API, local:** Restful-Booker, commit `619d031`, on http://localhost:3001.
+- **Mobile:** My Demo App Android 2.3.0 on an emulator (Pixel 7 profile, Android 14, API 34), 26 December 2026 UTC. BUG-MOB-01 to 03: [bug checks](https://github.com/rigesh14105-dotcom/qa-engineer-assesment/actions/runs/51989448504). BUG-MOB-06, 07 and 09: [session run](https://github.com/rigesh14105-dotcom/qa-engineer-assesment/actions/runs/51989448529).
 
 ---
 
@@ -52,7 +60,9 @@ Severity and priority are defined in the [test plan](02-test-plan.md#6-severity-
 
 **Likely cause:** in `BookingForm.tsx`, `handleSelect` updates the number of nights on every click, but updates the dates only when more than one day is selected.
 
-**Evidence:** [before](evidence/BUG-WEB-03/live-1-before-5-nights-790.jpg), [after one click](evidence/BUG-WEB-03/live-2-after-one-click-190.jpg), [guest form](evidence/BUG-WEB-03/live-3-guest-form-190.jpg), [confirmation](evidence/BUG-WEB-03/live-4-confirmed-5-nights.jpg). Automated in `known-bugs.spec.ts`.
+**Seen again** on another room (£120 a night) while recording the trace: the page showed [£160](evidence/BUG-WEB-03/price-before-booking.png), and the server saved 5 nights, which cost £640.
+
+**Evidence:** [network trace (HAR)](evidence/BUG-WEB-03/network.har), [before](evidence/BUG-WEB-03/live-1-before-5-nights-790.jpg), [after one click](evidence/BUG-WEB-03/live-2-after-one-click-190.jpg), [guest form](evidence/BUG-WEB-03/live-3-guest-form-190.jpg), [confirmation](evidence/BUG-WEB-03/live-4-confirmed-5-nights.jpg). Automated in `known-bugs.spec.ts`.
 
 ![Price after one click: 1 night, £190](evidence/BUG-WEB-03/live-2-after-one-click-190.jpg)
 
@@ -138,7 +148,7 @@ Tested only on my own copy, because the brief does not allow security tests on t
 
 **Likely cause:** the server answers 409 without a list of errors. The page then reads `bookingErrors.length` on `undefined`: "TypeError: Cannot read properties of undefined (reading 'length')".
 
-**Evidence:** [crash screen](evidence/BUG-WEB-01/live-page-crash.jpg). Automated in `known-bugs.spec.ts`.
+**Evidence:** [crash screen](evidence/BUG-WEB-01/live-page-crash.jpg), [network trace (HAR)](evidence/BUG-WEB-01/network.har) with the 409, [console log](evidence/BUG-WEB-01/console.log) with the TypeError. Automated in `known-bugs.spec.ts`.
 
 ![Error screen after the second booking](evidence/BUG-WEB-01/live-page-crash.jpg)
 
@@ -146,7 +156,7 @@ Tested only on my own copy, because the brief does not allow security tests on t
 
 ## BUG-WEB-10
 
-**Logout fails and the login stays valid** | S2 Major | P1 | Local
+**Logout fails and the login stays valid** | S2 Major | P1 | Live
 
 **Steps**
 1. Log in at `/admin` and copy the `token` cookie.
@@ -161,7 +171,7 @@ Tested only on my own copy, because the brief does not allow security tests on t
 
 **Likely cause:** the page sends no body, but the route reads one with `request.json()`. Even with a body, the route never tells the auth service to delete the token.
 
-**Evidence:** automated in `known-bugs.spec.ts`
+**Evidence:** [network trace (HAR)](evidence/BUG-WEB-10/network.har): logout returns 500, and the same token then still gets 200. [Console log](evidence/BUG-WEB-10/console.log). Automated in `known-bugs.spec.ts`.
 
 ---
 
@@ -183,7 +193,7 @@ Tested only on my own copy, because the brief does not allow security tests on t
 
 ## BUG-WEB-09
 
-**In Nepal, early-morning searches use the wrong day** | S2 Major | P2 | Local
+**In Nepal, early-morning searches use the wrong day** | S2 Major | P2 | Live
 
 **Environment:** browser time zone Asia/Kathmandu (UTC+5:45), clock at 03:15 on 20 January 2027.
 
@@ -199,13 +209,13 @@ Tested only on my own copy, because the brief does not allow security tests on t
 
 **Likely cause:** `toISOString()` in `Availability.tsx` converts the local date to UTC. The links use `moment(...).format()`, which does not.
 
-**Evidence:** automated in `known-bugs.spec.ts`
+**Evidence:** [the dates on screen](evidence/BUG-WEB-09/screenshot.png), 20 and 21 January, and the [network trace (HAR)](evidence/BUG-WEB-09/network.har), in which the last request asks for 19 and 20 January. Automated in `known-bugs.spec.ts`.
 
 ---
 
 ## BUG-WEB-04
 
-**New rooms never appear on the home page** | S2 Major | P2 | Local
+**New rooms never appear on the home page** | S2 Major | P2 | Live
 
 **Steps:** with 3 rooms on the site, log in as admin, create a fourth room, and open the home page as a guest.
 
@@ -217,7 +227,7 @@ Tested only on my own copy, because the brief does not allow security tests on t
 
 **Likely cause:** `rooms.slice(0, 3)` in `Availability.tsx`.
 
-**Evidence:** automated in `known-bugs.spec.ts`
+**Evidence:** [the home page with 3 rooms](evidence/BUG-WEB-04/screenshot.png), and the [network trace (HAR)](evidence/BUG-WEB-04/network.har) of the same page, in which the server returns 4. Automated in `known-bugs.spec.ts`.
 
 ---
 
@@ -372,22 +382,137 @@ An automated scan (axe-core, WCAG 2.1 A and AA) of the same version running loca
 
 ---
 
-# Mobile: not confirmed yet
+# Mobile app
 
-I found these by reading the source of My Demo App 2.3.0. None of them counts as a confirmed bug until a screenshot or a crash log shows it.
+My Demo App is a practice app, and its source code says that BUG-MOB-01 and 02 were put in on purpose. They are reported as a customer would meet them.
 
-The first emulator run (Android 14, API 34, 25 December 2026, [run 1](https://github.com/rigesh14105-dotcom/qa-engineer-assesment/actions/runs/51797373423)) tried the first three. It saved no screenshots, so the last column says only what its report and log show.
+## BUG-MOB-01
 
-| ID | Expected problem | Steps to try | Severity if confirmed | Seen so far |
-| --- | --- | --- | --- | --- |
-| BUG-MOB-01 | App crashes when most products are opened | Tap the picture of the **second** product, and of any product from the seventh on | S1, P1 | The Add to cart button did not appear after the tap. Whether the app crashed is not known: the saved device log does not cover this check. [Report](evidence/mobile-run-1/bug-checks-report.html) |
-| BUG-MOB-02 | Adding one Bolt T-Shirt adds 10 | Open "Sauce Labs Bolt T-Shirt" (sort by price, ascending) and tap Add to cart once | S2, P1 | One tap sent one add request, and the cart badge did not show 1. The number it did show was not recorded. [Report](evidence/mobile-run-1/bug-checks-report.html), [device log](evidence/mobile-run-1/BUG-MOB-02-device-log.txt) |
-| BUG-MOB-03 | Any password is accepted | Log in as `bod@example.com` with a wrong password | S1, P1 | The login screen closed. [Report](evidence/mobile-run-1/bug-checks-report.html) |
-| BUG-MOB-04 | App freezes for 5 seconds when an item is removed | Tap Remove Item in the cart, then tap anything else | S3, P2 | Not tried |
-| BUG-MOB-05 | Missing card number shows no message | Leave only the card number empty on the payment screen | S3, P3 | Not tried |
-| BUG-MOB-06 | An order is confirmed without a connection | Fill in checkout, turn on airplane mode, tap Place Order | S2, P1 | Not tried |
-| BUG-MOB-07 | After location is refused, the screen looks as if it is observing and explains nothing | Menu > Geo Location > Don't allow, then Start Observing | S3, P3 | Not tried |
-| BUG-MOB-08 | App crashes when a web page fails after the user has left it | Slow network: Menu > WebView, open a page, go back while it loads, turn on airplane mode | S2, P2 | Not tried |
-| BUG-MOB-09 | Cart and login are lost when Android closes the app in the background | Put a product in the cart, Home, `adb shell am kill com.saucelabs.mydemoapp.android`, reopen | S2, P2 | Not tried |
+**App crashes when the second product is opened** | S1 Critical | P1 | Emulator
 
-`bash mobile-tests/scripts/run.sh known-bugs` checks 01 to 03 and `bash mobile-tests/scripts/session.sh` tries 06 to 09. Both save screenshots and logs.
+**Steps**
+1. Start the app with fresh data. The product list is sorted by name.
+2. Tap the picture of the second product, "Sauce Labs Backpack (green)".
+
+**Expected:** the product page opens, as it does for the first product.
+
+**Actual:** the app closes and the phone's home screen is shown.
+
+**Impact:** this product cannot be bought. The cart is probably lost as well, because the app keeps it only in memory (see BUG-MOB-09).
+
+**Likely cause:** `NullPointerException` in `ProductCatalogFragment.java`, line 156. The app looks the product up by position in a list of six numbers, and the second one is `null`. The list has only six entries, so I expect the same crash from the seventh product on. That has not been tried.
+
+**Evidence:** [before](evidence/BUG-MOB-01/1-product-list.jpg), [after the tap](evidence/BUG-MOB-01/2-app-closed.jpg), [crash in adb logcat](evidence/BUG-MOB-01/crash-logcat.txt), [Android's exit record](evidence/BUG-MOB-01/exit-info.txt). Automated in `known-bugs/BUG-MOB-01-second-product-crash.yaml`.
+
+---
+
+## BUG-MOB-03
+
+**Demo app accepts any password** | S1 Critical (security) | P1 | Emulator
+
+**Steps**
+1. Menu > Log In.
+2. Enter `bod@example.com` and the password `definitely-wrong`, and tap Login.
+3. Open the menu again.
+
+**Expected:** an error message, and the user stays logged out.
+
+**Actual:** the product list opens and the menu shows **Log Out**, so the user is logged in.
+
+**Impact:** anyone who knows a customer's email address can open the account.
+
+**Likely cause:** `loginWithEmail()` in `LoginFragment.java` checks that the password is not empty, but never compares it with anything.
+
+**Evidence:** [menu after the login](evidence/BUG-MOB-03/logged-in-with-wrong-password.jpg). Automated in `known-bugs/BUG-MOB-03-wrong-password.yaml`.
+
+---
+
+## BUG-MOB-02
+
+**Adding one T-shirt puts 10 in the cart** | S2 Major | P1 | Emulator
+
+**Steps**
+1. Sort by price, ascending, and open "Sauce Labs Bolt T-Shirt".
+2. Leave the quantity at 1 and tap **Add to cart** once.
+
+**Expected:** the cart shows 1.
+
+**Actual:** the cart shows **10**.
+
+**Impact:** the customer pays $159.90 instead of $15.99 if they do not notice. S2 and not S1, because the number is visible and can be changed in the cart.
+
+**Likely cause:** `addToCart()` in `ProductDetailFragment.java` sets the quantity to 10 for this title.
+
+**Evidence:** [quantity 1, cart 10](evidence/BUG-MOB-02/one-added-badge-shows-10.jpg), [adb logcat](evidence/BUG-MOB-02/requests-logcat.txt) with a single add request. Automated in `known-bugs/BUG-MOB-02-bolt-shirt-quantity.yaml`.
+
+---
+
+## BUG-MOB-06
+
+**An order is confirmed in airplane mode** | S2 Major | P1 | Emulator
+
+**Steps**
+1. Put a product in the cart, go to checkout and log in.
+2. Turn on airplane mode.
+3. Fill in the address and the payment, and tap **Place Order**.
+
+**Expected:** a message that there is no connection. The order is kept so that the customer can try again.
+
+**Actual:** "Checkout Complete. Your order has been dispatched". The device log shows no request from the app after airplane mode was turned on.
+
+**Impact:** the customer waits for a delivery that nobody knows about.
+
+**Likely cause:** the Place Order button in `PlaceOrderFragment.java` opens the confirmation screen at once. It sends nothing and checks nothing, even with a connection.
+
+**Evidence:** [review](evidence/BUG-MOB-06/1-review-in-airplane-mode.jpg), [confirmation](evidence/BUG-MOB-06/2-order-confirmed-in-airplane-mode.jpg), [adb logcat](evidence/BUG-MOB-06/airplane-mode-logcat.txt). Automated in `session/airplane-order.yaml`.
+
+![Order confirmed in airplane mode](evidence/BUG-MOB-06/2-order-confirmed-in-airplane-mode.jpg)
+
+---
+
+## BUG-MOB-09
+
+**Cart is lost when Android closes the app in the background** | S2 Major | P2 | Emulator
+
+**Steps**
+1. Put a product in the cart, go to checkout, log in and type a name.
+2. Press Home. Android closes apps in the background when it needs memory. To force it: `adb shell am kill com.saucelabs.mydemoapp.android`
+3. Open the app again.
+
+**Expected:** the cart still holds the product, and the typed name is kept.
+
+**Actual:** the checkout form opens, but the name is gone and the cart is empty. **To Payment** can still be tapped.
+
+**Impact:** a customer who answers a call or a message in the middle of buying can lose the cart. This is more likely on phones with little memory. After two minutes in the background without being closed, everything was kept.
+
+**Likely cause:** the cart is kept only in memory, in `SingletonClass.java`.
+
+**Evidence:** [before](evidence/BUG-MOB-09/1-before.jpg), [form after](evidence/BUG-MOB-09/2-form-empty-after.jpg), [cart after](evidence/BUG-MOB-09/3-cart-empty-after.jpg). Automated in `session/killed-after.yaml`.
+
+---
+
+## BUG-MOB-07
+
+**Refusing location or camera leaves a misleading screen** | S3 Minor | P3 | Emulator | Usability
+
+| Steps | Expected | Actual |
+| --- | --- | --- |
+| Menu > Geo Location > **Don't allow**. Tap Start Observing > **Don't allow**. Tap Start Observing again | A message that location is off, and a way to turn it on | **Stop Observing** is active, as if it were working. The coordinates stay empty and nothing explains why |
+| Menu > QR Code Scanner > **Don't allow** | One question, then a message that the scanner needs the camera | The same question appears again at once. After the second refusal the product list opens without a word, and Back leads to a black scanner |
+
+**Impact:** the customer thinks that the feature is broken. After two refusals Android does not ask again, so the only way out is the phone's settings, which the app never mentions.
+
+**Evidence:** location: [question](evidence/BUG-MOB-07/location-1-question.jpg), [after refusing twice](evidence/BUG-MOB-07/location-2-after-refusing-twice.jpg). Camera: [asked again](evidence/BUG-MOB-07/camera-1-asked-again-at-once.jpg), [black scanner](evidence/BUG-MOB-07/camera-2-black-scanner.jpg).
+
+---
+
+# Mobile: not confirmed
+
+**Predicted from the source code, not tried yet**
+
+| ID | Expected problem | Steps to try | Severity if confirmed |
+| --- | --- | --- | --- |
+| BUG-MOB-04 | App freezes for 5 seconds when an item is removed | Tap Remove Item in the cart, then tap anything else | S3, P2 |
+| BUG-MOB-05 | Missing card number shows no message | Leave only the card number empty on the payment screen | S3, P3 |
+
+**Tried and not reproduced:** BUG-MOB-08, a crash when a web page fails after the user has left it. The page was left while it was loading on a slow network, and airplane mode was turned on straight after. The app stayed open during the 15 seconds that followed, and no crash was logged.

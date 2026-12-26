@@ -1,0 +1,14 @@
+# From the empty shipping address to the empty payment screen.
+appId: com.saucelabs.mydemoapp.android
+---
+- runFlow: { file: fill.yaml, env: { FIELD: fullNameET, VALUE: "Rebecca Winter" } }
+- runFlow: { file: fill.yaml, env: { FIELD: address1ET, VALUE: "Mandorley 112" } }
+- runFlow: { file: fill.yaml, env: { FIELD: cityET, VALUE: "Truro" } }
+- runFlow: { file: fill.yaml, env: { FIELD: zipET, VALUE: "89750" } }
+- runFlow: { file: fill.yaml, env: { FIELD: countryET, VALUE: "United Kingdom" } }
+- tapOn:
+    id: "paymentBtn"
+- extendedWaitUntil:
+    visible:
+      id: "cardNumberET"
+    timeout: 10000

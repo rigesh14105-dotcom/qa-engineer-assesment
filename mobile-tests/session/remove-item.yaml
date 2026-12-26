@@ -1,0 +1,25 @@
+# The device log of this check shows how long the screen was frozen ("Skipped ... frames").
+appId: com.saucelabs.mydemoapp.android
+name: Remove the only item from the cart
+---
+- runFlow: ../common/launch.yaml
+- runFlow: ../common/open-first-product.yaml
+- scrollUntilVisible:
+    element:
+      id: "cartBt"
+    direction: DOWN
+- tapOn:
+    id: "cartBt"
+- tapOn:
+    id: "cartRL"
+- assertVisible:
+    id: "itemsTV"
+    text: "1 Items"
+- takeScreenshot: 1-before
+- tapOn:
+    id: "removeBt"
+- extendedWaitUntil:
+    visible:
+      id: "noItemTitleTV"
+    timeout: 20000
+- takeScreenshot: 2-after

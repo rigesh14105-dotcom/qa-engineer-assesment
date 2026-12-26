@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # Session 3: runs the demo app without a connection, on a slow one, without permissions, turned and in the background.
 # It collects screenshots and logs. It does not judge what they show: read them and write the notes yourself.
-# Usage: session.sh            all checks, about 20 minutes
+# Usage: session.sh            all checks, about 25 minutes
 #        session.sh rotate     one check: a name from "checks" below
 set -euo pipefail
 cd "$(dirname "$0")/.."
 app=com.saucelabs.mydemoapp.android
 out=output/session
-checks="airplane-browse airplane-order airplane-web-page slow-web-page slow-leave-page refuse-location refuse-camera rotate background killed"
+checks="airplane-browse airplane-order airplane-web-page slow-web-page slow-leave-page refuse-location refuse-camera rotate
+  background killed seventh-product remove-item empty-card-number"
 [ $# -eq 0 ] || checks="$*"
 background_seconds="${BACKGROUND_SECONDS:-120}"
 
@@ -117,6 +118,9 @@ title() {
     rotate) echo "Turn the phone on the product list and in checkout" ;;
     background) echo "Two minutes in the background during checkout" ;;
     killed) echo "Android closes the app in the background" ;;
+    seventh-product) echo "Open the seventh product" ;;
+    remove-item) echo "Remove the only item from the cart" ;;
+    empty-card-number) echo "Leave only the card number empty" ;;
     *) echo "Unknown check: $1" >&2; exit 1 ;;
   esac
 }

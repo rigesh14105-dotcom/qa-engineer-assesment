@@ -1,0 +1,29 @@
+# adb logcat during BUG-MOB-06: the app's requests, airplane mode, and the app's screens. Mobile session run 51989448529, 26 December 2026, times in UTC.
+# Place Order was tapped at 18:30:05. The app sends no request after airplane mode is on.
+12-26 18:28:05.731 I/ActivityTaskManager(  520): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 pkg=com.saucelabs.mydemoapp.android cmp=com.saucelabs.mydemoapp.android/.view.activities.SplashActivity} with LAUNCH_MULTIPLE from uid 10195 (BAL_ALLOW_PERMISSION) result code=0
+12-26 18:28:08.315 I/ActivityTaskManager(  520): Displayed com.saucelabs.mydemoapp.android/.view.activities.SplashActivity for user 0: +2s626ms
+12-26 18:28:08.482 I/ActivityTaskManager(  520): START u0 {cmp=com.saucelabs.mydemoapp.android/.view.activities.MainActivity} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-26 18:28:09.207 I/ActivityTaskManager(  520): Displayed com.saucelabs.mydemoapp.android/.view.activities.MainActivity for user 0: +696ms
+12-26 18:28:09.560 V/Network ( 5876): Sending GET request to https://ajax.googleapis.com/ajax/libs/webfont/1.6.26/webfont.js
+12-26 18:28:12.392 V/Network ( 5876): Sending POST request to https://my-demo-app.net/api/analytics/collect/
+12-26 18:28:15.968 I/ActivityTaskManager(  520): START u0 {cmp=com.saucelabs.mydemoapp.android/.view.activities.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-26 18:28:16.557 I/ActivityTaskManager(  520): Displayed com.saucelabs.mydemoapp.android/.view.activities.MainActivity for user 0: +594ms
+12-26 18:28:16.603 V/Network ( 5876): Sending GET request to https://my-demo-app.net/api/item-load?id=4
+12-26 18:28:20.332 V/Network ( 5876): Sending GET request to https://my-demo-app.net/api/add-item?id=4
+12-26 18:28:22.580 I/ActivityTaskManager(  520): START u0 {cmp=com.saucelabs.mydemoapp.android/.view.activities.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-26 18:28:22.871 I/ActivityTaskManager(  520): Displayed com.saucelabs.mydemoapp.android/.view.activities.MainActivity for user 0: +292ms
+12-26 18:28:25.502 I/ActivityTaskManager(  520): START u0 {cmp=com.saucelabs.mydemoapp.android/.view.activities.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-26 18:28:25.517 V/Network ( 5876): Sending GET request to https://my-demo-app.net/api/checkout
+12-26 18:28:26.080 I/ActivityTaskManager(  520): Displayed com.saucelabs.mydemoapp.android/.view.activities.MainActivity for user 0: +582ms
+12-26 18:28:45.955 I/ActivityTaskManager(  520): START u0 {cmp=com.saucelabs.mydemoapp.android/.view.activities.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-26 18:28:46.515 I/ActivityTaskManager(  520): Displayed com.saucelabs.mydemoapp.android/.view.activities.MainActivity for user 0: +548ms
+12-26 18:28:49.356 D/BluetoothManagerService(  520): Airplane Mode change - current state:  ON, isAirplaneModeOn()=true
+12-26 18:28:49.479 D/GsmCellBroadcastHandler(  993): Airplane mode on.
+12-26 18:28:49.481 D/CellBroadcastHandler(  993): Airplane mode on.
+12-26 18:29:37.285 I/ActivityTaskManager(  520): START u0 {cmp=com.saucelabs.mydemoapp.android/.view.activities.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-26 18:29:37.874 I/ActivityTaskManager(  520): Displayed com.saucelabs.mydemoapp.android/.view.activities.MainActivity for user 0: +580ms
+12-26 18:30:04.123 I/ActivityTaskManager(  520): START u0 {cmp=com.saucelabs.mydemoapp.android/.view.activities.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-26 18:30:04.455 I/ActivityTaskManager(  520): Displayed com.saucelabs.mydemoapp.android/.view.activities.MainActivity for user 0: +330ms
+12-26 18:30:06.773 I/ActivityTaskManager(  520): START u0 {cmp=com.saucelabs.mydemoapp.android/.view.activities.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+12-26 18:30:07.078 I/ActivityTaskManager(  520): Displayed com.saucelabs.mydemoapp.android/.view.activities.MainActivity for user 0: +313ms
+12-26 18:30:25.542 D/BluetoothManagerService(  520): Airplane Mode change - current state:  OFF, isAirplaneModeOn()=false

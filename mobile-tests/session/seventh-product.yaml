@@ -1,0 +1,18 @@
+# The product list has six entries that the app can open by position. This is the first product after them.
+appId: com.saucelabs.mydemoapp.android
+name: Open the seventh product
+---
+- runFlow: ../common/launch.yaml
+- scrollUntilVisible:
+    element: "Sauce Labs Bike Light"
+    direction: DOWN
+    centerElement: true
+- takeScreenshot: 1-before
+- tapOn:
+    id: "productIV"
+    above: "Sauce Labs Bike Light"
+- waitForAnimationToEnd
+- takeScreenshot: 2-after
+- assertVisible:
+    id: "productTV"
+    text: "Sauce Labs Bike Light"

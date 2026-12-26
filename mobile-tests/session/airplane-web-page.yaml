@@ -7,8 +7,7 @@ onFlowComplete:
 # First online, to show that the page works at all
 - runFlow: ../common/open-web-page.yaml
 - extendedWaitUntil:
-    visible:
-      id: "webView"
+    visible: "Example Domain" # the page's title. Maestro does not list the ID of a loaded web view
     timeout: 60000
 - takeScreenshot: 1-page-online
 - setAirplaneMode: enabled
@@ -23,8 +22,7 @@ onFlowComplete:
 # Does the page come back by itself?
 - setAirplaneMode: disabled
 - extendedWaitUntil:
-    visible:
-      id: "webView"
+    visible: "Example Domain" # the page's title. Maestro does not list the ID of a loaded web view
     timeout: 20000
     optional: true
 - takeScreenshot: 4-connection-back

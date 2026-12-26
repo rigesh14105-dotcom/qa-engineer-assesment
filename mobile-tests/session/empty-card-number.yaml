@@ -1,0 +1,16 @@
+appId: com.saucelabs.mydemoapp.android
+name: Leave only the card number empty
+---
+- runFlow: ../common/launch.yaml
+- runFlow: ../common/start-checkout.yaml
+- runFlow: ../common/address.yaml
+- runFlow: { file: ../common/fill.yaml, env: { FIELD: nameET, VALUE: "Rebecca Winter" } }
+- runFlow: { file: ../common/fill.yaml, env: { FIELD: expirationDateET, VALUE: "03/30" } }
+- runFlow: { file: ../common/fill.yaml, env: { FIELD: securityCodeET, VALUE: "123" } }
+- tapOn:
+    id: "paymentBtn"
+- waitForAnimationToEnd
+- takeScreenshot: 1-card-number-empty
+# The other fields show a message when they are empty
+- assertVisible:
+    id: "cardNumberErrorTV"

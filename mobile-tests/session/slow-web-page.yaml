@@ -8,7 +8,6 @@ name: Slow network on a web page
     id: "loadingTV"
 - takeScreenshot: 1-loading
 - extendedWaitUntil:
-    visible:
-      id: "webView"
+    visible: "Example Domain" # the page's title. Maestro does not list the ID of a loaded web view
     timeout: 120000
 - takeScreenshot: 2-loaded
