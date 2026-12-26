@@ -1,0 +1,30 @@
+appId: com.saucelabs.mydemoapp.android
+name: Airplane mode on a web page
+onFlowComplete:
+  - setAirplaneMode: disabled
+---
+- runFlow: ../common/launch.yaml
+# First online, to show that the page works at all
+- runFlow: ../common/open-web-page.yaml
+- extendedWaitUntil:
+    visible:
+      id: "webView"
+    timeout: 60000
+- takeScreenshot: 1-page-online
+- setAirplaneMode: enabled
+- runFlow: ../common/open-web-page.yaml
+- extendedWaitUntil:
+    visible: "Error"
+    timeout: 30000
+- takeScreenshot: 2-message-offline
+- tapOn: "OK"
+- assertVisible: "Error Loading Page"
+- takeScreenshot: 3-page-offline
+# Does the page come back by itself?
+- setAirplaneMode: disabled
+- extendedWaitUntil:
+    visible:
+      id: "webView"
+    timeout: 20000
+    optional: true
+- takeScreenshot: 4-connection-back

@@ -1,0 +1,17 @@
+# Like launch.yaml, but location and camera are not allowed yet, so the app has to ask.
+# Maestro allows every permission at the start unless it is told not to.
+appId: com.saucelabs.mydemoapp.android
+---
+- retry:
+    maxRetries: 1
+    commands:
+      - launchApp:
+          clearState: true
+          permissions:
+            location: unset
+            camera: unset
+      - extendedWaitUntil:
+          visible:
+            id: "productRV"
+          timeout: 30000
+- waitForAnimationToEnd

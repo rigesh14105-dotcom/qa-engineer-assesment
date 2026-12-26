@@ -2,12 +2,10 @@
 
 Tests and test documents for a booking product, covering API, web, mobile and performance.
 
-> **TO DO before submitting:** finish the TO DO items in `docs/04` and `docs/06`, then delete this line.
-
 [![CI](https://github.com/rigesh14105-dotcom/qa-engineer-assesment/actions/workflows/ci.yml/badge.svg)](https://github.com/rigesh14105-dotcom/qa-engineer-assesment/actions/workflows/ci.yml)
 [![Mobile](https://github.com/rigesh14105-dotcom/qa-engineer-assesment/actions/workflows/mobile.yml/badge.svg)](https://github.com/rigesh14105-dotcom/qa-engineer-assesment/actions/workflows/mobile.yml)
 
-**Start here:** [Summary](docs/00-summary.md) · [Green CI run with sample reports](https://github.com/rigesh14105-dotcom/qa-engineer-assesment/actions/runs/51797373329) (sign in to GitHub to download them)
+**Start here:** [Summary](docs/00-summary.md) · [Green CI run with sample reports](https://github.com/rigesh14105-dotcom/qa-engineer-assesment/actions/runs/51803895101) (sign in to GitHub to download them)
 
 | Task | Where |
 | --- | --- |

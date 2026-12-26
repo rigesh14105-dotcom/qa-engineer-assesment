@@ -1,0 +1,8 @@
+# Leaves a half-filled address and one product in the cart. session.sh then sends the app to the background.
+appId: com.saucelabs.mydemoapp.android
+name: Prepare a half-finished checkout
+---
+- runFlow: ../common/launch.yaml
+- runFlow: ../common/start-checkout.yaml
+- runFlow: { file: ../common/fill.yaml, env: { FIELD: fullNameET, VALUE: "Rebecca Winter" } }
+- takeScreenshot: 1-before

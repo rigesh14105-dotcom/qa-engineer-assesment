@@ -1,5 +1,5 @@
 # Only the picture reacts to taps, not the title or the price.
-# The first product is safe to open. The second one crashes the app (BUG-MOB-01).
+# These flows use the first product, because opening the second one is the subject of BUG-MOB-01.
 appId: com.saucelabs.mydemoapp.android
 ---
 - tapOn:

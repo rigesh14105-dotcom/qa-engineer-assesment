@@ -19,6 +19,7 @@
 emulator -avd qa_pixel7 -no-snapshot     # leave it running in its own terminal
 npm run test:mobile                      # the 4 regression flows
 bash mobile-tests/scripts/run.sh known-bugs   # proves the reported bugs
+bash mobile-tests/scripts/session.sh          # no connection, slow network, refused permissions, rotation, background
 ```
 
 Results are in `mobile-tests/output/`:
@@ -27,7 +28,8 @@ Results are in `mobile-tests/output/`:
 | --- | --- |
 | `report.html` | Result of each flow |
 | `details/` | Screenshots and the steps of each flow |
-| `logcat.txt`, `crashes.txt` | Device log, and only the crashes from it |
+| `crashes.txt` | Crashes from the device logs of all flows |
+| `logcat.txt` | Device log of the last flow. Maestro clears it before each flow and keeps each flow's own log in `details/` |
 | `exit-info.txt` | Android's record of why the app stopped each time |
 | `environment.txt` | Device, Android, app and Maestro versions |
 
@@ -42,8 +44,22 @@ To run a single flow while editing it: `maestro test mobile-tests/flows/01-login
 | `03-catalogue` | Four sort orders by first title and price, then opens a product |
 | `04-checkout` | Two items, cart total (59.98), login, address, payment, order total (65.97), empty cart afterwards |
 
+## Session 3: network, permissions, rotation and background
+
+`session.sh` runs the flows in `session/` one at a time and changes the device around them: airplane mode, a 2G connection, no permissions, a turned screen, two minutes in the background, and Android closing the app. Screenshots, logs and `results.md` go to `mobile-tests/output/session/`. To run one check: `session.sh refuse-location`.
+
+| Result | Meaning |
+| --- | --- |
+| Finished | All steps ran. The screenshots still need a look |
+| Stopped at a check | Something was not as it should be, or a step could not be done. The reason is next to it |
+| App crashed | The log has a crash of the app during this check |
+| Not tested | The condition could not be set, for example because the network did not get slow |
+
+It is not a regression suite, so it does not fail the build. The findings belong in [the session notes](../docs/04-exploratory-notes.md#session-3-mobile-demo-app).
+
 ## Design notes
 
+- Maestro allows every permission when it starts an app, unless it is told not to. The regression flows rely on that; the permission checks turn it off.
 - Every flow starts with cleared app data, so the order does not matter and one failure does not cause another.
 - Elements are found by resource ID. Visible text is used only where the text is what is being checked.
 - There are no fixed waits. Maestro waits for elements, with a longer limit for the first start.

@@ -1,0 +1,12 @@
+# session.sh has just opened the app again.
+appId: com.saucelabs.mydemoapp.android
+name: Checkout after two minutes in the background
+---
+- waitForAnimationToEnd
+- takeScreenshot: 2-after
+- assertVisible:
+    id: "fullNameET"
+    text: "Rebecca Winter"
+- assertVisible:
+    id: "cartTV"
+    text: "1"

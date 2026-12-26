@@ -1,0 +1,14 @@
+# session.sh slows the network down first.
+appId: com.saucelabs.mydemoapp.android
+name: Slow network on a web page
+---
+- runFlow: ../common/launch.yaml
+- runFlow: ../common/open-web-page.yaml
+- assertVisible:
+    id: "loadingTV"
+- takeScreenshot: 1-loading
+- extendedWaitUntil:
+    visible:
+      id: "webView"
+    timeout: 120000
+- takeScreenshot: 2-loaded

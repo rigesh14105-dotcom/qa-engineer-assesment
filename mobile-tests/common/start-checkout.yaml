@@ -1,0 +1,29 @@
+# From the product list: puts one backpack in the cart, logs in and stops at the empty shipping address.
+appId: com.saucelabs.mydemoapp.android
+---
+- runFlow: open-first-product.yaml
+- scrollUntilVisible:
+    element:
+      id: "cartBt"
+    direction: DOWN
+- tapOn:
+    id: "cartBt"
+- assertVisible:
+    id: "cartTV"
+    text: "1"
+- tapOn:
+    id: "cartRL"
+- assertVisible:
+    id: "itemsTV"
+    text: "1 Items"
+- tapOn:
+    id: "cartBt"
+- runFlow:
+    file: enter-credentials.yaml
+    env:
+      USERNAME: bod@example.com
+      PASSWORD: "10203040"
+- extendedWaitUntil:
+    visible:
+      id: "fullNameET"
+    timeout: 10000

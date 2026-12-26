@@ -1,0 +1,17 @@
+appId: com.saucelabs.mydemoapp.android
+name: Airplane mode during checkout
+onFlowComplete:
+  - setAirplaneMode: disabled
+---
+- runFlow: ../common/launch.yaml
+- runFlow: ../common/start-checkout.yaml
+- setAirplaneMode: enabled
+- runFlow: ../common/address-and-payment.yaml
+- assertVisible: "Review your order"
+- takeScreenshot: 1-review-offline
+- tapOn:
+    id: "paymentBtn"
+- waitForAnimationToEnd
+- takeScreenshot: 2-after-place-order-offline
+# With no connection, no order can have reached the shop
+- assertNotVisible: "Checkout Complete"

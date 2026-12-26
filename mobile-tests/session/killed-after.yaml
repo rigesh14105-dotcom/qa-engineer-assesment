@@ -1,0 +1,17 @@
+# session.sh has just opened the app again, after Android closed it to free memory.
+appId: com.saucelabs.mydemoapp.android
+name: Cart after Android closed the app in the background
+---
+- extendedWaitUntil:
+    visible:
+      id: "cartRL"
+    timeout: 30000
+- waitForAnimationToEnd
+- takeScreenshot: 2-after
+- tapOn:
+    id: "cartRL"
+- waitForAnimationToEnd
+- takeScreenshot: 3-cart-after
+- assertVisible:
+    id: "itemsTV"
+    text: "1 Items"

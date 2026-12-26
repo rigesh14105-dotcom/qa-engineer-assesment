@@ -42,30 +42,12 @@ tags:
       USERNAME: bod@example.com
       PASSWORD: "10203040"
 
-# Shipping address
+# Shipping address and payment
 - extendedWaitUntil:
     visible:
       id: "fullNameET"
     timeout: 10000
-- runFlow: { file: ../common/fill.yaml, env: { FIELD: fullNameET, VALUE: "Rebecca Winter" } }
-- runFlow: { file: ../common/fill.yaml, env: { FIELD: address1ET, VALUE: "Mandorley 112" } }
-- runFlow: { file: ../common/fill.yaml, env: { FIELD: cityET, VALUE: "Truro" } }
-- runFlow: { file: ../common/fill.yaml, env: { FIELD: zipET, VALUE: "89750" } }
-- runFlow: { file: ../common/fill.yaml, env: { FIELD: countryET, VALUE: "United Kingdom" } }
-- tapOn:
-    id: "paymentBtn"
-
-# Payment
-- extendedWaitUntil:
-    visible:
-      id: "cardNumberET"
-    timeout: 10000
-- runFlow: { file: ../common/fill.yaml, env: { FIELD: nameET, VALUE: "Rebecca Winter" } }
-- runFlow: { file: ../common/fill.yaml, env: { FIELD: cardNumberET, VALUE: "3258125675687891" } }
-- runFlow: { file: ../common/fill.yaml, env: { FIELD: expirationDateET, VALUE: "03/30" } }
-- runFlow: { file: ../common/fill.yaml, env: { FIELD: securityCodeET, VALUE: "123" } }
-- tapOn:
-    id: "paymentBtn"
+- runFlow: ../common/address-and-payment.yaml
 
 # Review: 59.98 plus 5.99 delivery
 - assertVisible: "Review your order"

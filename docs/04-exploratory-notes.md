@@ -50,25 +50,36 @@
 
 ## Session 3: mobile demo app
 
-> **TO DO - not run yet.** Fill in the last two columns from your own session on an emulator or phone, then delete this line.
+**Partly run.** Rows marked **Not run** have no result yet, neither from an emulator nor from a phone.
 
 | | |
 | --- | --- |
 | **Charter** | Explore shopping in My Demo App while the connection, permissions, rotation and background state change, to find crashes and lost data |
 | **App** | My Demo App Android 2.3.0 |
-| **Device** | _model, Android version, emulator or real_ |
-| **When** | _date, 45 to 60 minutes_ |
+| **Device** | Emulator, Pixel 7 profile, Android 14 (API 34) |
+| **When** | 25 December 2026, as automated runs on GitHub: [run 1](https://github.com/rigesh14105-dotcom/qa-engineer-assesment/actions/runs/51797373423) and [run 2](https://github.com/rigesh14105-dotcom/qa-engineer-assesment/actions/runs/51803895166) |
 
 | What to try | How | What happened | Result |
 | --- | --- | --- | --- |
-| Open the 1st, 2nd and 7th product | Tap the pictures | | |
-| Add one Bolt T-Shirt | Sort by price, open it, Add to cart | | |
-| Remove an item from the cart | Tap Remove Item, then tap elsewhere at once | | |
-| Log in with a wrong password | `bod@example.com` / `wrong` | | |
-| Airplane mode while browsing and at checkout | `adb shell cmd connectivity airplane-mode enable` (then `disable`) | | |
-| Slow network | Emulator: Extended controls > Cellular > EDGE. Phone: proxy throttling | | |
-| Refuse the location permission | Menu > Geo Location > Don't allow, twice | | |
-| Refuse the camera permission | Menu > QR Code Scanner > Don't allow | | |
-| Rotate on every checkout screen | `adb shell settings put system user_rotation 1` (then `0`), with auto-rotate off | | |
-| Background and resume in checkout | Home, wait 2 minutes, reopen | | |
-| App killed in the background with items in the cart | Home, `adb shell am kill com.saucelabs.mydemoapp.android`, reopen | | |
+| Start the app | Fresh data each time | Run 1: in 1 of 7 starts the product list did not appear within 30 seconds. Run 2: all 4 regression flows passed | Open question, cause unknown |
+| Open the 1st product | Tap the picture | The product page opened | OK |
+| Open the 2nd product | Tap the picture | Run 1: the Add to cart button did not appear. The evidence does not show whether the app crashed | Open question, [BUG-MOB-01](05-bug-reports.md#mobile-not-confirmed-yet) |
+| Open the 7th product | Tap the picture | | **Not run** |
+| Buy two backpacks | Cart, login, address, payment, order | Total $65.97 with delivery, order completed, cart empty afterwards | OK |
+| Add one Bolt T-Shirt | Sort by price, open it, Add to cart | Run 1: one tap, and the cart badge did not show 1. The number it did show was not recorded | [BUG-MOB-02](05-bug-reports.md#mobile-not-confirmed-yet), needs a screenshot |
+| Log in with a wrong password | `bod@example.com` and a wrong password | Run 1: the login screen closed, as it does after a correct login | [BUG-MOB-03](05-bug-reports.md#mobile-not-confirmed-yet), needs a screenshot |
+| Remove an item from the cart | Tap Remove Item, then tap elsewhere at once | | **Not run** |
+| Airplane mode while browsing and at checkout | Open a product, restart the app, then place an order. `adb shell cmd connectivity airplane-mode enable` (then `disable`) | | **Not run** |
+| Airplane mode on a web page, then reconnect | Menu > WebView > `https://example.com` | | **Not run** |
+| Slow network | Open a web page, then open one again and leave it while it loads. Emulator: Wi-Fi off, Extended controls > Cellular > GSM. Phone: proxy throttling | | **Not run** |
+| Refuse the location permission | Menu > Geo Location > Don't allow, then Start Observing > Don't allow, then Start Observing again | | **Not run** |
+| Refuse the camera permission | Menu > QR Code Scanner > Don't allow | | **Not run** |
+| Rotate on the product list and in checkout | `adb shell settings put system user_rotation 1` (then `0`), with auto-rotate off | | **Not run** |
+| Background and resume in checkout | Home, wait 2 minutes, reopen | | **Not run** |
+| App killed in the background with items in the cart | Home, `adb shell am kill com.saucelabs.mydemoapp.android`, reopen | | **Not run** |
+
+**Evidence from run 1:** [regression report](evidence/mobile-run-1/regression-report.html), [bug check report](evidence/mobile-run-1/bug-checks-report.html), [device and versions](evidence/mobile-run-1/environment.txt).
+
+The rows from airplane mode down do not need a real phone: [`session.sh`](../mobile-tests/README.md#session-3-network-permissions-rotation-and-background) runs them on an emulator, by hand or with the "Mobile session" workflow.
+
+**Needs a real phone, not run:** scanning a QR code with a real camera, login with a real fingerprint sensor, and a manufacturer's battery saver closing the app.

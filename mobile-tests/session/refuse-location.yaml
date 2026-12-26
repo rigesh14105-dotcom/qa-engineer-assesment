@@ -1,0 +1,33 @@
+appId: com.saucelabs.mydemoapp.android
+name: Refuse the location permission
+---
+- runFlow: ../common/launch-without-permissions.yaml
+- runFlow: { file: ../common/open-menu-item.yaml, env: { ITEM: "Geo Location" } }
+- extendedWaitUntil:
+    visible:
+      id: ".*permission_deny.*"
+    timeout: 15000
+- takeScreenshot: 1-first-question
+- tapOn:
+    id: ".*permission_deny.*"
+- assertVisible:
+    id: "locationTV"
+- takeScreenshot: 2-refused-once
+- tapOn:
+    id: "startBtn"
+- extendedWaitUntil:
+    visible:
+      id: ".*permission_deny.*"
+    timeout: 15000
+- tapOn:
+    id: ".*permission_deny.*"
+- assertVisible:
+    id: "locationTV"
+- takeScreenshot: 3-refused-twice
+# Android does not ask a third time. Does the app explain what to do?
+- tapOn:
+    id: "startBtn"
+- waitForAnimationToEnd
+- takeScreenshot: 4-start-after-two-refusals
+- assertVisible:
+    id: "locationTV"

@@ -1,0 +1,29 @@
+appId: com.saucelabs.mydemoapp.android
+name: Refuse the camera permission
+---
+- runFlow: ../common/launch-without-permissions.yaml
+- runFlow: { file: ../common/open-menu-item.yaml, env: { ITEM: "QR Code Scanner" } }
+- extendedWaitUntil:
+    visible:
+      id: ".*permission_deny.*"
+    timeout: 15000
+- takeScreenshot: 1-first-question
+- tapOn:
+    id: ".*permission_deny.*"
+- waitForAnimationToEnd
+- takeScreenshot: 2-refused-once
+- runFlow:
+    when:
+      visible:
+        id: ".*permission_deny.*"
+    commands:
+      - takeScreenshot: 3-asked-again-at-once
+      - tapOn:
+          id: ".*permission_deny.*"
+- waitForAnimationToEnd
+- takeScreenshot: 4-after-refusing
+- assertVisible:
+    id: "menuIV"
+- back
+- waitForAnimationToEnd
+- takeScreenshot: 5-after-back

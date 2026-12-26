@@ -1,0 +1,14 @@
+# BUG-WEB-01 | https://automationintesting.online | 2026-12-25T16:27:07.940Z | chromium 153.0.8010.12
+[http 409] POST https://automationintesting.online/ui-api/booking
+[console.error] Failed to load resource: the server responded with a status of 409 ()
+[page error] TypeError: Cannot read properties of undefined (reading 'length')
+    at h (https://automationintesting.online/_next/static/chunks/35jitr6xfpek7.js:1:20426)
+    at ax (https://automationintesting.online/_next/static/chunks/1hwbgd4nvvhg8.js:1:73506)
+    at o4 (https://automationintesting.online/_next/static/chunks/1hwbgd4nvvhg8.js:1:93799)
+    at ih (https://automationintesting.online/_next/static/chunks/1hwbgd4nvvhg8.js:1:105488)
+    at sw (https://automationintesting.online/_next/static/chunks/1hwbgd4nvvhg8.js:1:149793)
+    at https://automationintesting.online/_next/static/chunks/1hwbgd4nvvhg8.js:1:149638
+    at sb (https://automationintesting.online/_next/static/chunks/1hwbgd4nvvhg8.js:1:149646)
+    at su (https://automationintesting.online/_next/static/chunks/1hwbgd4nvvhg8.js:1:145596)
+    at sJ (https://automationintesting.online/_next/static/chunks/1hwbgd4nvvhg8.js:1:171356)
+    at MessagePort.z (https://automationintesting.online/_next/static/chunks/1hwbgd4nvvhg8.js:1:224295)

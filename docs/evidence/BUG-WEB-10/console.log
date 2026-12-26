@@ -1,0 +1,3 @@
+# BUG-WEB-10 | https://automationintesting.online | 2026-12-25T16:27:16.130Z | chromium 153.0.8010.12
+[http 500] POST https://automationintesting.online/ui-api/auth/logout
+[console.error] Failed to load resource: the server responded with a status of 500 ()

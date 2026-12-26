@@ -1,0 +1,13 @@
+# Needs: ITEM (text of the menu item)
+appId: com.saucelabs.mydemoapp.android
+---
+- tapOn:
+    id: "menuIV"
+- scrollUntilVisible:
+    element:
+      id: "itemTV"
+      text: ${ITEM}
+    direction: DOWN
+- tapOn:
+    id: "itemTV"
+    text: ${ITEM}

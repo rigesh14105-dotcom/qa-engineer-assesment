@@ -3,7 +3,7 @@
 **Where each bug was confirmed**
 - **Live:** seen on the public practice site, with a screenshot.
 - **Local:** seen on the real application code running on my own machine. The automated suites check the same thing on the public sites.
-- **Not confirmed:** predicted from the source code only. Listed separately at the end.
+- **Not confirmed:** predicted from the source code, and not yet proven by a screenshot or a log. Listed separately at the end.
 
 | ID | Problem | Severity | Priority | Confirmed |
 | --- | --- | --- | --- | --- |
@@ -374,12 +374,20 @@ An automated scan (axe-core, WCAG 2.1 A and AA) of the same version running loca
 
 # Mobile: not confirmed yet
 
-**These have not been seen on a device.** I found them by reading the source of My Demo App 2.3.0, and they are listed so that they can be checked first in [session 3](04-exploratory-notes.md#session-3-mobile-demo-app). `bash mobile-tests/scripts/run.sh known-bugs` tries to prove the first three, and saves screenshots and the `adb logcat` output.
+I found these by reading the source of My Demo App 2.3.0. None of them counts as a confirmed bug until a screenshot or a crash log shows it.
 
-| ID | Expected problem | Steps to try | Severity if confirmed |
-| --- | --- | --- | --- |
-| BUG-MOB-01 | App crashes when most products are opened | Tap the picture of the **second** product, and of any product from the seventh on | S1, P1 |
-| BUG-MOB-02 | Adding one Bolt T-Shirt adds 10 | Open "Sauce Labs Bolt T-Shirt" (sort by price, ascending) and tap Add to cart once | S2, P1 |
-| BUG-MOB-03 | Any password is accepted | Log in as `bod@example.com` with a wrong password | S1, P1 |
-| BUG-MOB-04 | App freezes for 5 seconds when an item is removed | Tap Remove Item in the cart, then tap anything else | S3, P2 |
-| BUG-MOB-05 | Missing card number shows no message | Leave only the card number empty on the payment screen | S3, P3 |
+The first emulator run (Android 14, API 34, 25 December 2026, [run 1](https://github.com/rigesh14105-dotcom/qa-engineer-assesment/actions/runs/51797373423)) tried the first three. It saved no screenshots, so the last column says only what its report and log show.
+
+| ID | Expected problem | Steps to try | Severity if confirmed | Seen so far |
+| --- | --- | --- | --- | --- |
+| BUG-MOB-01 | App crashes when most products are opened | Tap the picture of the **second** product, and of any product from the seventh on | S1, P1 | The Add to cart button did not appear after the tap. Whether the app crashed is not known: the saved device log does not cover this check. [Report](evidence/mobile-run-1/bug-checks-report.html) |
+| BUG-MOB-02 | Adding one Bolt T-Shirt adds 10 | Open "Sauce Labs Bolt T-Shirt" (sort by price, ascending) and tap Add to cart once | S2, P1 | One tap sent one add request, and the cart badge did not show 1. The number it did show was not recorded. [Report](evidence/mobile-run-1/bug-checks-report.html), [device log](evidence/mobile-run-1/BUG-MOB-02-device-log.txt) |
+| BUG-MOB-03 | Any password is accepted | Log in as `bod@example.com` with a wrong password | S1, P1 | The login screen closed. [Report](evidence/mobile-run-1/bug-checks-report.html) |
+| BUG-MOB-04 | App freezes for 5 seconds when an item is removed | Tap Remove Item in the cart, then tap anything else | S3, P2 | Not tried |
+| BUG-MOB-05 | Missing card number shows no message | Leave only the card number empty on the payment screen | S3, P3 | Not tried |
+| BUG-MOB-06 | An order is confirmed without a connection | Fill in checkout, turn on airplane mode, tap Place Order | S2, P1 | Not tried |
+| BUG-MOB-07 | After location is refused, the screen looks as if it is observing and explains nothing | Menu > Geo Location > Don't allow, then Start Observing | S3, P3 | Not tried |
+| BUG-MOB-08 | App crashes when a web page fails after the user has left it | Slow network: Menu > WebView, open a page, go back while it loads, turn on airplane mode | S2, P2 | Not tried |
+| BUG-MOB-09 | Cart and login are lost when Android closes the app in the background | Put a product in the cart, Home, `adb shell am kill com.saucelabs.mydemoapp.android`, reopen | S2, P2 | Not tried |
+
+`bash mobile-tests/scripts/run.sh known-bugs` checks 01 to 03 and `bash mobile-tests/scripts/session.sh` tries 06 to 09. Both save screenshots and logs.

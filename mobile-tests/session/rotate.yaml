@@ -1,0 +1,26 @@
+appId: com.saucelabs.mydemoapp.android
+name: Turn the phone during checkout
+onFlowComplete:
+  - setOrientation: PORTRAIT
+---
+- runFlow: ../common/launch.yaml
+- setOrientation: LANDSCAPE_LEFT
+- waitForAnimationToEnd
+- takeScreenshot: 1-product-list-turned
+- assertVisible:
+    id: "productRV"
+- setOrientation: PORTRAIT
+- runFlow: ../common/start-checkout.yaml
+- runFlow: { file: ../common/fill.yaml, env: { FIELD: fullNameET, VALUE: "Rebecca Winter" } }
+- setOrientation: LANDSCAPE_LEFT
+- waitForAnimationToEnd
+- takeScreenshot: 2-address-turned
+- setOrientation: PORTRAIT
+- waitForAnimationToEnd
+- takeScreenshot: 3-address-turned-back
+- assertVisible:
+    id: "fullNameET"
+    text: "Rebecca Winter"
+- assertVisible:
+    id: "cartTV"
+    text: "1"

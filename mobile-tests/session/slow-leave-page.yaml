@@ -1,0 +1,21 @@
+# session.sh slows the network down first, so that there is time to leave while the page loads.
+appId: com.saucelabs.mydemoapp.android
+name: Leave a loading page, then lose the connection
+onFlowComplete:
+  - setAirplaneMode: disabled
+---
+- runFlow: ../common/launch.yaml
+- runFlow: ../common/open-web-page.yaml
+- assertVisible:
+    id: "loadingTV"
+- back
+- setAirplaneMode: enabled
+# Wait up to 15 seconds: the failed page can still report back to a screen that is gone
+- extendedWaitUntil:
+    notVisible:
+      id: "goBtn"
+    timeout: 15000
+    optional: true
+- takeScreenshot: 1-after-leaving
+- assertVisible:
+    id: "goBtn"
