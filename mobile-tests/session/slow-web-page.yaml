@@ -3,7 +3,7 @@ appId: com.saucelabs.mydemoapp.android
 name: Slow network on a web page
 ---
 - runFlow: ../common/launch.yaml
-- runFlow: ../common/open-web-page.yaml
+- runFlow: { file: ../common/open-web-page.yaml, env: { URL: "https://example.com" } }
 - assertVisible:
     id: "loadingTV"
 - takeScreenshot: 1-loading

@@ -1,4 +1,4 @@
-# Opens a small public page in the app's own browser screen.
+# Needs: URL. Opens a public page in the app's own browser screen.
 appId: com.saucelabs.mydemoapp.android
 ---
 - runFlow: { file: open-menu-item.yaml, env: { ITEM: "WebView" } }
@@ -8,7 +8,7 @@ appId: com.saucelabs.mydemoapp.android
     timeout: 10000
 - tapOn:
     id: "urlET"
-- inputText: "https://example.com"
+- inputText: ${URL}
 - hideKeyboard
 - tapOn:
     id: "goBtn"

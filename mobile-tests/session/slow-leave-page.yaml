@@ -5,7 +5,7 @@ onFlowComplete:
   - setAirplaneMode: disabled
 ---
 - runFlow: ../common/launch.yaml
-- runFlow: ../common/open-web-page.yaml
+- runFlow: { file: ../common/open-web-page.yaml, env: { URL: "https://example.com" } }
 - assertVisible:
     id: "loadingTV"
 - back

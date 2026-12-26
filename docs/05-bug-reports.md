@@ -3,8 +3,7 @@
 **Where each bug was confirmed**
 - **Live:** seen on the public practice site, with a screenshot.
 - **Local:** seen on the real application code running on my own machine. The automated suites check the same thing on the public sites.
-- **Emulator:** seen in the demo app on an Android emulator, with a screenshot.
-- **Not confirmed:** predicted from the source code, and not yet proven by a screenshot or a log. Listed separately at the end.
+- **Emulator:** seen in the demo app on an Android emulator, with a screenshot or a device log.
 
 | ID | Problem | Severity | Priority | Confirmed |
 | --- | --- | --- | --- | --- |
@@ -12,7 +11,7 @@
 | [BUG-WEB-06](#bug-web-06) | Guest messages can be read without logging in | S1 | P1 | Live |
 | [BUG-API-01](#bug-api-01) | The word "constructor" works as an admin token | S1 | P1 | Local |
 | [BUG-API-07](#bug-api-07) | Changing one date destroys the other | S1 | P1 | Local |
-| [BUG-MOB-01](#bug-mob-01) | App crashes when the second product is opened | S1 | P1 | Emulator |
+| [BUG-MOB-01](#bug-mob-01) | App crashes when the second or the seventh product is opened | S1 | P1 | Emulator |
 | [BUG-MOB-03](#bug-mob-03) | Demo app accepts any password | S1 | P1 | Emulator |
 | [BUG-WEB-01](#bug-web-01) | Page crashes when the dates are already booked | S2 | P1 | Live |
 | [BUG-WEB-10](#bug-web-10) | Logout fails and the login stays valid | S2 | P1 | Live |
@@ -26,11 +25,14 @@
 | [BUG-API-05](#bug-api-05) | Date filters return the wrong bookings | S2 | P2 | Local |
 | [BUG-API-06](#bug-api-06) | Wrong values are accepted and changed silently | S2 | P2 | Local |
 | [BUG-MOB-09](#bug-mob-09) | Cart is lost when Android closes the app in the background | S2 | P2 | Emulator |
+| [BUG-MOB-08](#bug-mob-08) | App crashes when a web page fails after the user has left it | S2 | P2 | Emulator |
 | [BUG-WEB-08](#bug-web-08) | Error messages do not name the field, and inputs have no labels | S3 | P2 | Live |
 | [BUG-WEB-02](#bug-web-02) | Reversed dates show a negative price | S3 | P2 | Live |
+| [BUG-MOB-04](#bug-mob-04) | App freezes for 5 seconds when an item is removed | S3 | P2 | Emulator |
 | [BUG-API-03](#bug-api-03) | Bad input returns 500 instead of 400 | S3 | P3 | Live and local |
 | [BUG-API-04](#bug-api-04) | Wrong credentials return 200 instead of 401 | S3 | P3 | Local |
 | [BUG-WEB-07](#bug-web-07) | A room that does not exist loads for ever | S3 | P3 | Live |
+| [BUG-MOB-05](#bug-mob-05) | An empty card number looks filled in, with no message | S3 | P3 | Emulator |
 | [BUG-MOB-07](#bug-mob-07) | Refusing location or camera leaves a misleading screen | S3 | P3 | Emulator |
 
 Severity and priority are defined in the [test plan](02-test-plan.md#6-severity-and-priority).
@@ -39,7 +41,7 @@ Severity and priority are defined in the [test plan](02-test-plan.md#6-severity-
 - **Web, live:** automationintesting.online, restful-booker-platform v2.2, Chromium on desktop at 1280x900 (phone width 500x900 for BUG-WEB-05), 25 December 2026. The network traces and console logs were recorded there on the same day with Chromium 153 ([run](https://github.com/rigesh14105-dotcom/qa-engineer-assesment/actions/runs/51814294564)).
 - **Web, local:** the same v2.2 front end, Chromium, desktop. Used for the accessibility scan in BUG-WEB-08.
 - **API, local:** Restful-Booker, commit `619d031`, on http://localhost:3001.
-- **Mobile:** My Demo App Android 2.3.0 on an emulator (Pixel 7 profile, Android 14, API 34), 26 December 2026 UTC. BUG-MOB-01 to 03: [bug checks](https://github.com/rigesh14105-dotcom/qa-engineer-assesment/actions/runs/51989448504). BUG-MOB-06, 07 and 09: [session run](https://github.com/rigesh14105-dotcom/qa-engineer-assesment/actions/runs/51989448529).
+- **Mobile:** My Demo App Android 2.3.0 on an emulator (Pixel 7 profile, Android 14, API 34), 26 December 2026 UTC. BUG-MOB-01 to 03: [bug checks](https://github.com/rigesh14105-dotcom/qa-engineer-assesment/actions/runs/51989448504). BUG-MOB-06, 07 and 09: [session run 1](https://github.com/rigesh14105-dotcom/qa-engineer-assesment/actions/runs/51989448529), with the same result in [session run 2](https://github.com/rigesh14105-dotcom/qa-engineer-assesment/actions/runs/51996629643). BUG-MOB-04, 05, 08 and the seventh product: session run 2.
 
 ---
 
@@ -384,25 +386,30 @@ An automated scan (axe-core, WCAG 2.1 A and AA) of the same version running loca
 
 # Mobile app
 
-My Demo App is a practice app, and its source code says that BUG-MOB-01 and 02 were put in on purpose. They are reported as a customer would meet them.
+My Demo App is a practice app, and its source code says that the crash on the second product (BUG-MOB-01), BUG-MOB-02 and BUG-MOB-04 were put in on purpose. They are reported as a customer would meet them.
 
 ## BUG-MOB-01
 
-**App crashes when the second product is opened** | S1 Critical | P1 | Emulator
+**App crashes when the second or the seventh product is opened** | S1 Critical | P1 | Emulator
 
 **Steps**
 1. Start the app with fresh data. The product list is sorted by name.
 2. Tap the picture of the second product, "Sauce Labs Backpack (green)".
+3. Start the app again, scroll down and tap the picture of the seventh product, "Sauce Labs Bike Light".
 
 **Expected:** the product page opens, as it does for the first product.
 
-**Actual:** the app closes and the phone's home screen is shown.
+**Actual:** both times the app closes and the phone's home screen is shown.
 
-**Impact:** this product cannot be bought. The cart is probably lost as well, because the app keeps it only in memory (see BUG-MOB-09).
+**Impact:** these products cannot be bought from this list. The cart is probably lost as well, because the app keeps it only in memory (see BUG-MOB-09).
 
-**Likely cause:** `NullPointerException` in `ProductCatalogFragment.java`, line 156. The app looks the product up by position in a list of six numbers, and the second one is `null`. The list has only six entries, so I expect the same crash from the seventh product on. That has not been tried.
+**Likely cause:** `ProductCatalogFragment.java`, line 156. The app looks the product up by its position in a list of six numbers. The second number is `null` (`NullPointerException`), and there is no seventh (`ArrayIndexOutOfBoundsException: length=6; index=6`). The shop has 24 products, so by the code everything after the sixth position crashes too. I tried only the seventh.
 
-**Evidence:** [before](evidence/BUG-MOB-01/1-product-list.jpg), [after the tap](evidence/BUG-MOB-01/2-app-closed.jpg), [crash in adb logcat](evidence/BUG-MOB-01/crash-logcat.txt), [Android's exit record](evidence/BUG-MOB-01/exit-info.txt). Automated in `known-bugs/BUG-MOB-01-second-product-crash.yaml`.
+**Evidence**
+- Second product: [before](evidence/BUG-MOB-01/1-product-list.jpg), [after the tap](evidence/BUG-MOB-01/2-app-closed.jpg), [crash in adb logcat](evidence/BUG-MOB-01/crash-logcat.txt), [Android's exit record](evidence/BUG-MOB-01/exit-info.txt)
+- Seventh product: [before](evidence/BUG-MOB-01/3-seventh-product-list.jpg), [after the tap](evidence/BUG-MOB-01/4-seventh-product-app-closed.jpg), [crash in adb logcat](evidence/BUG-MOB-01/crash-seventh-product-logcat.txt)
+
+Automated in `known-bugs/BUG-MOB-01-second-product-crash.yaml` and `session/seventh-product.yaml`.
 
 ---
 
@@ -491,6 +498,63 @@ My Demo App is a practice app, and its source code says that BUG-MOB-01 and 02 w
 
 ---
 
+## BUG-MOB-08
+
+**App crashes when a web page fails after the user has left it** | S2 Major | P2 | Emulator | Seen in 1 of 2 runs
+
+**Steps**
+1. Use a very slow connection. Menu > WebView, enter `https://example.com` and tap **Go To Site**.
+2. While "Loading" is shown, press Back.
+3. Turn on airplane mode for 15 seconds, then turn it off.
+
+**Expected:** nothing happens, because the page is no longer open.
+
+**Actual:** the app crashed 19 seconds after the page was left, 2 seconds after the connection came back. In the other run, with the same steps, the app stayed open. The result depends on when the page gives up loading.
+
+**Impact:** the app closes while the customer is already doing something else, and the cart is probably lost with it.
+
+**Likely cause:** `WebViewFragment.java`, line 91. When a page fails, the code calls `requireActivity()` to show a message, but the screen it belongs to is gone: `IllegalStateException: Fragment not attached to an activity`. The loading should be stopped when the user leaves.
+
+**Evidence:** [crash in adb logcat](evidence/BUG-MOB-08/crash-logcat.txt). There is no screenshot of the crash, because it came after the last step of the script. Automated in `session/slow-leave-page.yaml`.
+
+---
+
+## BUG-MOB-04
+
+**App freezes for 5 seconds when an item is removed** | S3 Minor | P2 | Emulator
+
+**Steps:** put a product in the cart, open the cart and tap **Remove Item**.
+
+**Expected:** the item disappears at once.
+
+**Actual:** the item is removed, but the screen is frozen for 5 seconds first. Android logged "Skipped 299 frames" and one frame that took 5,018 ms.
+
+**Impact:** the customer thinks that the tap did not work. Android can also offer to close an app that does not answer for 5 seconds.
+
+**Likely cause:** `CartItemAdapter.java` runs an empty loop for 5 seconds on the thread that draws the screen.
+
+**Evidence:** [adb logcat](evidence/BUG-MOB-04/freeze-logcat.txt), [the cart before](evidence/BUG-MOB-04/1-before-removing.jpg). Automated in `session/remove-item.yaml`.
+
+---
+
+## BUG-MOB-05
+
+**An empty card number looks filled in, with no message** | S3 Minor | P3 | Emulator | Usability
+
+**Steps:** go to the payment screen, fill in everything except the card number, and tap **Review Order**.
+
+**Expected:** a message under the field, such as "Value looks invalid", which the app already has for this field.
+
+**Actual:** no message. The field turns red, and so does the sample number inside it, "3258 1256 7568 7891". It looks as if a card number had been typed and refused.
+
+**Impact:** the customer checks a number that they never typed, and does not learn that the field is empty.
+
+**Likely cause:** `CheckoutFragment.java` shows the wrong element: `cardNumberTV`, the field's title, and not `cardNumberErrorTV`, the message.
+
+**Evidence:** [the payment screen](evidence/BUG-MOB-05/card-number-left-empty.jpg). Automated in `session/empty-card-number.yaml`.
+
+---
+
 ## BUG-MOB-07
 
 **Refusing location or camera leaves a misleading screen** | S3 Minor | P3 | Emulator | Usability
@@ -503,16 +567,3 @@ My Demo App is a practice app, and its source code says that BUG-MOB-01 and 02 w
 **Impact:** the customer thinks that the feature is broken. After two refusals Android does not ask again, so the only way out is the phone's settings, which the app never mentions.
 
 **Evidence:** location: [question](evidence/BUG-MOB-07/location-1-question.jpg), [after refusing twice](evidence/BUG-MOB-07/location-2-after-refusing-twice.jpg). Camera: [asked again](evidence/BUG-MOB-07/camera-1-asked-again-at-once.jpg), [black scanner](evidence/BUG-MOB-07/camera-2-black-scanner.jpg).
-
----
-
-# Mobile: not confirmed
-
-**Predicted from the source code, not tried yet**
-
-| ID | Expected problem | Steps to try | Severity if confirmed |
-| --- | --- | --- | --- |
-| BUG-MOB-04 | App freezes for 5 seconds when an item is removed | Tap Remove Item in the cart, then tap anything else | S3, P2 |
-| BUG-MOB-05 | Missing card number shows no message | Leave only the card number empty on the payment screen | S3, P3 |
-
-**Tried and not reproduced:** BUG-MOB-08, a crash when a web page fails after the user has left it. The page was left while it was loading on a slow network, and airplane mode was turned on straight after. The app stayed open during the 15 seconds that followed, and no crash was logged.

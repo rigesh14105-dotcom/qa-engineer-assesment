@@ -1,0 +1,19 @@
+# adb logcat during BUG-MOB-08: the app's crash. Mobile session run 51996629643, 26 December 2026, times in UTC.
+# From Maestro's log: page opened 19:34:52, left with Back at 19:34:56, airplane mode on at 19:34:58 and off at 19:35:13.
+12-26 19:34:58.004   523   627 D BluetoothManagerService: Airplane Mode change - current state:  ON, isAirplaneModeOn()=true
+12-26 19:35:13.542   523   627 D BluetoothManagerService: Airplane Mode change - current state:  OFF, isAirplaneModeOn()=false
+12-26 19:35:15.532  9659  9659 E AndroidRuntime: FATAL EXCEPTION: main
+12-26 19:35:15.532  9659  9659 E AndroidRuntime: Process: com.saucelabs.mydemoapp.android, PID: 9659
+12-26 19:35:15.532  9659  9659 E AndroidRuntime: java.lang.IllegalStateException: Fragment WebViewFragment{49d6fb} (dad679e9-6964-49d4-b708-2e70d0c38f41) not attached to an activity.
+12-26 19:35:15.532  9659  9659 E AndroidRuntime: 	at androidx.fragment.app.Fragment.requireActivity(Fragment.java:928)
+12-26 19:35:15.532  9659  9659 E AndroidRuntime: 	at com.saucelabs.mydemoapp.android.view.fragments.WebViewFragment$1.onReceivedError(WebViewFragment.java:91)
+12-26 19:35:15.532  9659  9659 E AndroidRuntime: 	at android.webkit.WebViewClient.onReceivedError(WebViewClient.java:339)
+12-26 19:35:15.532  9659  9659 E AndroidRuntime: 	at mA0.c(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:61)
+12-26 19:35:15.532  9659  9659 E AndroidRuntime: 	at ha.handleMessage(chromium-TrichromeWebViewGoogle6432.apk-stable-567263637:454)
+12-26 19:35:15.532  9659  9659 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:106)
+12-26 19:35:15.532  9659  9659 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:205)
+12-26 19:35:15.532  9659  9659 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:294)
+12-26 19:35:15.532  9659  9659 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:8177)
+12-26 19:35:15.532  9659  9659 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+12-26 19:35:15.532  9659  9659 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+12-26 19:35:15.532  9659  9659 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)

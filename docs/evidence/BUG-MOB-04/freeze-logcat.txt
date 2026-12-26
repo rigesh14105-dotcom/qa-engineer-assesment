@@ -1,0 +1,4 @@
+# adb logcat during BUG-MOB-04: the app's own lines around the tap on Remove Item. Mobile session run 51996629643, 26 December 2026, times in UTC.
+12-26 19:44:16.568 13707 13786 V Network : Sending GET request to https://my-demo-app.net/api/remove-item?id=4
+12-26 19:44:21.563 13707 13707 I Choreographer: Skipped 299 frames!  The application may be doing too much work on its main thread.
+12-26 19:44:21.614 13707 13720 I OpenGLRenderer: Davey! duration=5018ms; Flags=0, FrameTimelineVsyncId=103109, IntendedVsync=1147125402929, Vsync=1152108736063, InputEventId=-496920514, HandleInputStart=1152113778136, AnimationStart=1152113786722, PerformTrave

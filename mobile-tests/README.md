@@ -59,6 +59,7 @@ It is not a regression suite, so it does not fail the build. The findings belong
 
 ## Design notes
 
+- On an emulator, `prepare.sh` turns off Android's own "isn't responding" messages. In one CI run the emulator's home screen froze, its message covered the app, and all 4 flows failed although the app was fine.
 - Maestro allows every permission when it starts an app, unless it is told not to. The regression flows rely on that; the permission checks turn it off.
 - Every flow starts with cleared app data, so the order does not matter and one failure does not cause another.
 - Elements are found by resource ID. Visible text is used only where the text is what is being checked.

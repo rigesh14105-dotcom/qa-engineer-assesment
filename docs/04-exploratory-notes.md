@@ -58,35 +58,36 @@
 | **App** | My Demo App Android 2.3.0 |
 | **Device** | Emulator, Pixel 7 profile, Android 14 (API 34) |
 | **When** | 25 and 26 December 2026 (UTC) |
-| **How** | Scripted runs on GitHub, judged from their screenshots and device logs: [bug checks](https://github.com/rigesh14105-dotcom/qa-engineer-assesment/actions/runs/51989448504) and [session run](https://github.com/rigesh14105-dotcom/qa-engineer-assesment/actions/runs/51989448529) |
+| **How** | Scripted runs on GitHub, judged from their screenshots and device logs: [bug checks](https://github.com/rigesh14105-dotcom/qa-engineer-assesment/actions/runs/51989448504), [session run 1](https://github.com/rigesh14105-dotcom/qa-engineer-assesment/actions/runs/51989448529) and [session run 2](https://github.com/rigesh14105-dotcom/qa-engineer-assesment/actions/runs/51996629643) |
 
 | What was tried | What happened | Result |
 | --- | --- | --- |
 | Open the 1st product | The product page opened | OK |
-| Open the 2nd product | The app crashed | [BUG-MOB-01](05-bug-reports.md#bug-mob-01) |
+| Open the 2nd and the 7th product | The app crashed both times | [BUG-MOB-01](05-bug-reports.md#bug-mob-01) |
 | Add one Bolt T-Shirt | The cart showed 10 | [BUG-MOB-02](05-bug-reports.md#bug-mob-02) |
+| Remove the only item from the cart | It worked, after the screen had been frozen for 5 seconds | [BUG-MOB-04](05-bug-reports.md#bug-mob-04) |
+| Leave only the card number empty | No message, and the sample number in the field turns red | [BUG-MOB-05](05-bug-reports.md#bug-mob-05) |
 | Log in with a wrong password | Logged in | [BUG-MOB-03](05-bug-reports.md#bug-mob-03) |
 | Buy two backpacks | Total $65.97 with delivery, order completed, cart empty afterwards | OK |
 | Airplane mode: open a product, then restart the app | Both worked, because the products are stored in the app | OK |
 | Airplane mode: place an order | "Your order has been dispatched", although nothing was sent | [BUG-MOB-06](05-bug-reports.md#bug-mob-06) |
-| Slow network (2G speed): open a web page | "Loading" for about a minute, then `net::ERR_TIMED_OUT`. The same page took about 4 seconds at normal speed | See the observations |
-| Slow network: leave a loading page, then lose the connection | The app stayed open and usable | OK |
+| Airplane mode: open a web page that was open before | The page was shown again from the phone's storage, with no word about the connection | OK |
+| Slow network (2G speed): open a web page | Run 1: "Loading" for a minute, then `net::ERR_TIMED_OUT`. Run 2: "Loading" for two minutes. At normal speed the page took about 4 seconds | See the observations |
+| Slow network: leave a loading page, then lose the connection | Run 1: nothing happened. Run 2: the app crashed | [BUG-MOB-08](05-bug-reports.md#bug-mob-08) |
 | Refuse location twice | The screen looks as if it is observing, with empty coordinates | [BUG-MOB-07](05-bug-reports.md#bug-mob-07) |
 | Refuse the camera | Asked again at once, then a black scanner | [BUG-MOB-07](05-bug-reports.md#bug-mob-07) |
 | Turn the phone on the product list and on the address form | The app stays upright, and the typed name and the cart are kept | OK |
 | Two minutes in the background during checkout | The typed name and the cart are kept | OK |
 | Android closes the app in the background during checkout | The typed name and the cart are gone | [BUG-MOB-09](05-bug-reports.md#bug-mob-09) |
-| Airplane mode on a web page, then reconnect | | **Not run:** the script stopped before airplane mode was turned on |
-| Open the 7th product | | **Not run** |
-| Remove an item from the cart, then tap elsewhere at once | | **Not run** |
-| Leave only the card number empty | | **Not run** |
+
+The checks that ran in both sessions gave the same result both times, except the two on a slow network.
 
 **Smaller observations, not reported as bugs**
 - When a web page fails, the customer sees a [technical code](evidence/notes/mobile-slow-page-raw-error.jpg) (`net::ERR_TIMED_OUT`) and not an explanation.
 - Shopping without a connection never shows an "offline" message.
 - The [order review](evidence/BUG-MOB-06/1-review-in-airplane-mode.jpg) says "1 Items", and "Truro," keeps its comma when no region is entered.
-- In the very first run, 1 of 7 starts did not show the product list within 30 seconds ([report](evidence/mobile-run-1/regression-report.html)). It did not happen again in 14 later starts, and the cause is unknown.
+- In the [first run](evidence/mobile-run-1/regression-report.html), 1 of 7 starts did not show the product list. In [a later run](https://github.com/rigesh14105-dotcom/qa-engineer-assesment/actions/runs/51996629596) no start did, and the screenshots showed why: the emulator's own home screen had frozen, and its message "Pixel Launcher isn't responding" covered the app. This may also be what happened the first time. The test script now turns such messages off.
 
 **Needs a real phone, not run:** scanning a QR code with a real camera, login with a real fingerprint sensor, and a manufacturer's battery saver closing the app.
 
-**Next time I would try:** losing the connection in the middle of a request, a second user on the same phone, and large text in the phone's accessibility settings.
+**Next time I would try:** a new web page in airplane mode and then reconnecting, losing the connection in the middle of a request, a second user on the same phone, and large text in the phone's accessibility settings.

@@ -5,13 +5,14 @@ onFlowComplete:
 ---
 - runFlow: ../common/launch.yaml
 # First online, to show that the page works at all
-- runFlow: ../common/open-web-page.yaml
+- runFlow: { file: ../common/open-web-page.yaml, env: { URL: "https://example.com" } }
 - extendedWaitUntil:
     visible: "Example Domain" # the page's title. Maestro does not list the ID of a loaded web view
     timeout: 60000
 - takeScreenshot: 1-page-online
 - setAirplaneMode: enabled
-- runFlow: ../common/open-web-page.yaml
+# A page that was not opened before. Example.com would come from the cache.
+- runFlow: { file: ../common/open-web-page.yaml, env: { URL: "https://example.org" } }
 - extendedWaitUntil:
     visible: "Error"
     timeout: 30000
